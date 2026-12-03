@@ -4,7 +4,7 @@ import { type Matrix, type Rect, type ViewBox } from "../1-model/1-types";
 
 export type Padding = { top: number; right: number; bottom: number; left: number; };
 
-export function uniformPadding(n: number): Padding {
+/*for-test-only*/export function uniformPadding(n: number): Padding {
     return { top: n, right: n, bottom: n, left: n };
 }
 

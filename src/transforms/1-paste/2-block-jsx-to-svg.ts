@@ -35,12 +35,12 @@ const JSX_MARKERS: readonly RegExp[] = [
     /<[a-z]+\.[a-z]+[\s>/]/i,                       // <motion.path>
 ];
 
-export function looksLikeJsx(text: string): boolean {
+/*for-test-only*/export function looksLikeJsx(text: string): boolean {
     return JSX_MARKERS.some((re) => re.test(text));
 }
 
 /** SVG markup for JSX source; undefined when the JSX is not balanced */
-export function jsxToSvg(source: string): string | undefined {
+/*for-test-only*/export function jsxToSvg(source: string): string | undefined {
     try {
         const out: string[] = [];
         parseChildren(source, 0, undefined, out);

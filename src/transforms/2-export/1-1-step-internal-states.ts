@@ -21,7 +21,7 @@ export const internalStatesStep: ExportStep = {
  * The top-level elements (the root `<svg>`) are kept even when they end up empty.
  * Returns the text as it was when nothing is removed; text that is not well-formed is returned as it is.
  */
-export function stripInternalStates(svg: string): string {
+/*for-test-only*/export function stripInternalStates(svg: string): string {
     const nodes = parseMarkup(svg);
     if (!nodes) {
         return svg;

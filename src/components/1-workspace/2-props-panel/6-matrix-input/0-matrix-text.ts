@@ -17,7 +17,7 @@ const ARITY: Record<string, readonly number[]> = {
 //---------------------------------------------------------------------------
 
 /** `matrix(a b c d e f)`, always, so the field shows a matrix rather than translate() or rotate(). */
-export function formatMatrix(m: Matrix, digits = MATRIX_DIGITS): string {
+/*for-test-only*/export function formatMatrix(m: Matrix, digits = MATRIX_DIGITS): string {
     return `matrix(${m.map((n) => fmtNum(n, digits)).join(" ")})`;
 }
 
@@ -89,7 +89,7 @@ export function commitMatrixText(raw: string, current: string): MatrixCommit {
  * (`translate`, `rotate`, `scale`, `skewX`, `skewY`, `matrix`). Anything else is rejected,
  * including a transform function with the wrong number of arguments.
  */
-export function parseMatrixInput(raw: string): Matrix | null {
+/*for-test-only*/export function parseMatrixInput(raw: string): Matrix | null {
     const text = raw.trim();
     if (!text) {
         return null;

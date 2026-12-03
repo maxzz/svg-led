@@ -155,7 +155,7 @@ export function isolationFrameId(frame: readonly string[], index: number): strin
  * A first entry on a single object also records the groups around it, so the breadcrumb can return to each one.
  * A later entry stays under the levels already open. Returns null when the active level is already `scope`.
  */
-export function nestIsolationStack(doc: SvgDoc, stack: readonly (readonly string[])[], scope: readonly string[]): readonly (readonly string[])[] | null {
+/*for-test-only*/export function nestIsolationStack(doc: SvgDoc, stack: readonly (readonly string[])[], scope: readonly string[]): readonly (readonly string[])[] | null {
     const frame = [...scope];
     if (!frame.length || sameIsolationIds(stack.at(-1) ?? [], frame)) {
         return null;
@@ -191,7 +191,7 @@ export function pruneIsolationStack(doc: SvgDoc, stack: readonly (readonly strin
 }
 
 /** One step out of isolation. Selects the objects of the level that was left. */
-export function popIsolationStack(stack: readonly (readonly string[])[]): { stack: readonly (readonly string[])[]; select: readonly string[]; } | null {
+/*for-test-only*/export function popIsolationStack(stack: readonly (readonly string[])[]): { stack: readonly (readonly string[])[]; select: readonly string[]; } | null {
     if (!stack.length) {
         return null;
     }
@@ -202,7 +202,7 @@ export function popIsolationStack(stack: readonly (readonly string[])[]): { stac
  * Breadcrumb jump. `target` null leaves isolation entirely.
  * Otherwise the stack keeps that frame and selects the objects of the level directly inside it.
  */
-export function jumpIsolationStack(stack: readonly (readonly string[])[], target: string | null): { stack: readonly (readonly string[])[]; select: readonly string[]; } | null {
+/*for-test-only*/export function jumpIsolationStack(stack: readonly (readonly string[])[], target: string | null): { stack: readonly (readonly string[])[]; select: readonly string[]; } | null {
     if (!stack.length) {
         return null;
     }
@@ -217,7 +217,7 @@ export function jumpIsolationStack(stack: readonly (readonly string[])[], target
 }
 
 /** One crumb per isolation level, outermost first. A missing object is left out; an empty level is skipped. */
-export function isolationLevels(doc: SvgDoc, stack: readonly (readonly string[])[]): IsolationLevel[] {
+/*for-test-only*/export function isolationLevels(doc: SvgDoc, stack: readonly (readonly string[])[]): IsolationLevel[] {
     const levels: IsolationLevel[] = [];
     for (let index = 0; index < stack.length; index++) {
         const frame = stack[index];

@@ -13,7 +13,7 @@ export const classFirstStep: ExportStep = {
 //---------------------------------------------------------------------------
 
 /** Orders the attributes of each element: class, id, then the rest; returns the text as it was when no element changes */
-export function classFirst(svg: string): string {
+/*for-test-only*/export function classFirst(svg: string): string {
     const nodes = parseMarkup(svg);
     if (!nodes) {
         return svg;

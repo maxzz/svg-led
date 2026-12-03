@@ -28,7 +28,7 @@ export function splitSubpathSegs(segs: readonly PathSeg[]): PathSeg[][] {
     return rv.filter((group) => group.length > 1);
 }
 
-export function subpathCount(d: string): number {
+/*for-test-only*/export function subpathCount(d: string): number {
     return splitSubpathSegs(parsePathData(d)).length;
 }
 

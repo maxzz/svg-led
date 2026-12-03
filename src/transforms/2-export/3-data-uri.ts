@@ -1,7 +1,7 @@
 import { parseMarkup, printSvgMarkup } from "../0-markup/1-markup-tree";
 
 /** SVG on one line with single-quoted attributes, without the XML declaration, DOCTYPE and comments */
-export function minifySvg(svg: string): string {
+/*for-test-only*/export function minifySvg(svg: string): string {
     const nodes = parseMarkup(svg);
     if (!nodes) {
         return svg.replace(/>\s+</g, '><').trim();

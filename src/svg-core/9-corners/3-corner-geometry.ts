@@ -127,12 +127,12 @@ export function subpathCorners(subs: readonly SubPath[]): Corner[] {
 }
 
 /** The angle between the sides of the corner, in degrees (90 at a rectangle's corners) */
-export function cornerAngleDeg(c: { cos: number; sin: number; }): number {
+/*for-test-only*/export function cornerAngleDeg(c: { cos: number; sin: number; }): number {
     return (Math.atan2(c.sin, c.cos) * 180) / Math.PI;
 }
 
 /** How far from the corner a round cut of radius `r` meets each side: r / tan(angle / 2) */
-export function setback(c: { cos: number; sin: number; }, r: number): number {
+/*for-test-only*/export function setback(c: { cos: number; sin: number; }, r: number): number {
     return (r * (1 + c.cos)) / c.sin;
 }
 

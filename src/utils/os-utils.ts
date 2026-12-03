@@ -61,7 +61,7 @@ export function getFilenameAndExt(filename: string): [string, string] {
 /**
  * Returns path from WebFileSysItem.path without the filename
  */
-export function pathWithoutFilename(path: string | undefined): string {
+/*for-test-only*/export function pathWithoutFilename(path: string | undefined): string {
     const rv =
         (path || '')
             .replace(/[\\\/\s]+$/, '')          // remove last slashes and whitespaces
@@ -74,7 +74,7 @@ export function pathWithoutFilename(path: string | undefined): string {
 /**
  * Returns the filename from path or last folder name
  */
-export function filenameWithoutPath(path: string | undefined): string {
+/*for-test-only*/export function filenameWithoutPath(path: string | undefined): string {
     const rv =
         (path || '')
             .replace(/[\\\/\s]+$/, '')          // remove last slashes and whitespaces

@@ -8,7 +8,7 @@ export function canBakeMatrix(node: SvgNode): boolean {
 }
 
 /** Drops the transform attribute. Geometry is not moved. */
-export function stripNodeMatrix<T extends SvgNode>(node: T): T {
+/*for-test-only*/export function stripNodeMatrix<T extends SvgNode>(node: T): T {
     const rv = structuredClone(node);
     delete rv.attrs.transform;
     return rv;
