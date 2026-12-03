@@ -21,7 +21,7 @@ export const Block_extractMarkup: PasteBlock = {
 //---------------------------------------------------------------------------
 
 /** Extracts the SVG markup from the text, or undefined if there is no SVG */
-export function extractMarkup(text: string): string | undefined {
+/*for-test-only*/export function extractMarkup(text: string): string | undefined {
     const svgStart = /<svg[\s>/]/i.exec(text);
     if (svgStart) {
         const closes = [...text.matchAll(/<\/svg\s*>/gi)];

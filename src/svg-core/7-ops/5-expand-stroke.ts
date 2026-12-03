@@ -716,7 +716,7 @@ function polylinesOf(d: string, flat: Flatness): Polyline[] {
 }
 
 /** Polylines of a path, flattened to `tol`. A closed subpath does not repeat its first point. */
-export function flattenPathData(d: string, tol: number): { pts: Point[]; closed: boolean; }[] {
+/*for-test-only*/export function flattenPathData(d: string, tol: number): { pts: Point[]; closed: boolean; }[] {
     return polylinesOf(d, { tol, maxTurn: Infinity, maxStep: Infinity });
 }
 

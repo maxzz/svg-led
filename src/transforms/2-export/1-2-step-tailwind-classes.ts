@@ -14,7 +14,7 @@ export const tailwindClassesStep: ExportStep = {
 //---------------------------------------------------------------------------
 
 /** Moves fill, stroke, opacity and the other presentation attributes of every element into its class; undefined when the SVG is not well-formed */
-export function attrsToTailwind(svg: string): string | undefined {
+/*for-test-only*/export function attrsToTailwind(svg: string): string | undefined {
     const nodes = parseMarkup(svg);
     if (!nodes) {
         return undefined;
@@ -43,7 +43,7 @@ function moveToClasses(el: MarkupElement): void {
 //---------------------------------------------------------------------------
 
 /** The Tailwind class for a presentation attribute; undefined for attributes that stay attributes */
-export function tailwindClass(name: string, value: string): string | undefined {
+/*for-test-only*/export function tailwindClass(name: string, value: string): string | undefined {
     const v = value.trim();
     if (!v) {
         return undefined;

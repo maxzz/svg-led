@@ -26,7 +26,7 @@ export function selectionUnitId(doc: SvgDoc, leafId: string, isolated: string | 
 }
 
 /** The innermost group around `leafId` that is in the selection, if any */
-export function selectedGroupOnPath(doc: SvgDoc, leafId: string, selection: readonly string[]): string | undefined {
+/*for-test-only*/export function selectedGroupOnPath(doc: SvgDoc, leafId: string, selection: readonly string[]): string | undefined {
     const path = groupPathIds(doc, leafId);
 
     for (let i = path.length - 1; i >= 0; i--) {
