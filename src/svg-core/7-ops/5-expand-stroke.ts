@@ -8,6 +8,7 @@ import { arcToCubics, quadToCubic, splitCubic } from "../4-geometry/2-bezier";
 import { fitClosedPolyline } from "../4-geometry/5-fit-curve";
 import { subpathsToPathData } from "../5-anchors/1-path-anchors";
 import { getPresentation, isPaintVisible, parseStyle, setPresentation } from "../8-style/1-presentation";
+import { stripCornerAttrs } from "../9-corners/5-live-corners";
 
 /**
  * Expand turns the painted appearance of a path into filled geometry.
@@ -373,6 +374,7 @@ function unstroked(node: PathNode, fill: FillStyle, precision: number, chain: re
 function filledPath(node: PathNode, polys: PathD[], fill: string, fillOpacity: number, precision: number, keepId: boolean, chain: readonly Styled[], rules: readonly ClassRule[], res: Resolution): PathNode {
     const attrs = { ...node.attrs };
     stripStroke(attrs, true);
+    stripCornerAttrs(attrs); // the outline is new geometry; the fill copy keeps `d` and its live corners
     setPresentation(attrs, 'fill', fill);
     setPresentation(attrs, 'fill-opacity', fillOpacity >= 1 ? undefined : fmtNum(fillOpacity, Math.max(precision, 3)));
     const d = polysToD(polys, precision, res);

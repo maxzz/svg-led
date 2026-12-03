@@ -17,6 +17,7 @@ import {
     isolationRootChildren, lockSelectionAtom, selectionCanIsolate, showAllAtom, unlockAllAtom,
 } from "@/store/6-layers";
 import { TOOLS } from "@/tools";
+import { canExpandCorners, expandSelectedCornersAtom, hasPickedCorners, openCornersDialogAtom, removePickedRoundingAtom } from "@/tools/4-core-corners";
 import { sourceTextForSave } from "@/store/5-controllers";
 import { doPasteMarkupAtom } from "@/transforms/1-paste";
 import { doAsyncExecuteConfirmDialogAtom } from "@/components/4-dialogs/8-1-confirmation/9-types-confirmation";
@@ -258,6 +259,24 @@ const OBJECT: Command[] = [
         description: 'Create an outset or inset contour parallel to the selected paths',
         enabled: (get) => get(selectionAtom).some((id) => getNodeProxy(id)?.kind === 'path'),
         run: ({ set }) => set(openOffsetPathDialogAtom),
+    },
+    {
+        id: 'object.corners', label: 'Corners...', group: 'object', keywords: 'round rounded radius fillet chamfer inverted live corners widget',
+        description: 'Set the type and radius of the picked path corners (Selection and Direct selection)',
+        enabled: hasPickedCorners,
+        run: ({ set }) => set(openCornersDialogAtom),
+    },
+    {
+        id: 'object.removeCornerRounding', label: 'Remove corner rounding', group: 'object', keywords: 'sharp square corners radius fillet chamfer',
+        description: 'Make the picked path corners sharp again, rounded corners from the file included',
+        enabled: hasPickedCorners,
+        run: ({ set }) => set(removePickedRoundingAtom),
+    },
+    {
+        id: 'object.expandCorners', label: 'Expand corners', group: 'object', keywords: 'bake live corners plain geometry anchors',
+        description: 'Turn the live corners of the selected paths into plain path geometry',
+        enabled: canExpandCorners,
+        run: ({ set }) => set(expandSelectedCornersAtom),
     },
     { id: 'object.front', label: 'Bring to front', group: 'object', shortcut: 'Ctrl+Shift+]', description: 'Move the selected elements in front of all siblings', enabled: hasSelection, run: ({ get }) => reorderNodes(get(selectionAtom), 'front') },
     { id: 'object.forward', label: 'Bring forward', group: 'object', shortcut: 'Ctrl+]', description: 'Move the selected elements one step forward', enabled: hasSelection, run: ({ get }) => reorderNodes(get(selectionAtom), 'forward') },

@@ -1,13 +1,13 @@
-import { isDeactivatedName } from "@/svg-core";
+import { CORNER_ATTRS, isDeactivatedName } from "@/svg-core";
 import { type MarkupElement, type MarkupNode, parseMarkup, printSvgMarkup } from "../0-markup/1-markup-tree";
 import { type ExportStep, isEditorSource } from "./9-export-types";
 
 //---------------------------------------------------------------------------
 
-/** Editor states are not part of the drawing: deactivated elements and lock marks are removed from the export */
+/** Editor states are not part of the drawing: deactivated elements, lock marks and live-corner outlines are removed from the export */
 export const internalStatesStep: ExportStep = {
     id: 'internal-states',
-    label: 'Editor states removed (deactivated elements, lock marks)',
+    label: 'Editor states removed (deactivated elements, lock marks, live corners)',
     enabled: (options) => !isEditorSource(options),
     apply: (svg) => stripInternalStates(svg),
 };
@@ -15,7 +15,8 @@ export const internalStatesStep: ExportStep = {
 //---------------------------------------------------------------------------
 
 /**
- * Removes the deactivated elements, with everything nested in them, and the `data-locked` attributes.
+ * Removes the deactivated elements, with everything nested in them, and the `data-locked` and live-corner attributes
+ * (the rounded geometry is already in `d`).
  * An element whose content was only removed elements is removed too, so no empty shell is left behind.
  * The top-level elements (the root `<svg>`) are kept even when they end up empty.
  * Returns the text as it was when nothing is removed; text that is not well-formed is returned as it is.
@@ -49,7 +50,7 @@ function cleanNodes(nodes: readonly MarkupNode[], state: { changed: boolean; }, 
             continue;
         }
         const attrCount = node.attrs.length;
-        node.attrs = node.attrs.filter((a) => a.name !== LOCKED_ATTR);
+        node.attrs = node.attrs.filter((a) => !EDITOR_ATTRS.has(a.name));
         if (node.attrs.length !== attrCount) {
             state.changed = true;
         }
@@ -67,6 +68,8 @@ function cleanNodes(nodes: readonly MarkupNode[], state: { changed: boolean; }, 
 
 /** Editor-only attribute that marks a locked element (see `LOCKED_ATTR` in the store); it has no meaning in an export */
 const LOCKED_ATTR = 'data-locked';
+
+const EDITOR_ATTRS: ReadonlySet<string> = new Set([LOCKED_ATTR, ...CORNER_ATTRS]);
 
 /** True when an element has something to show: an element, a CDATA section, or non-blank text */
 function hasContent(el: MarkupElement): boolean {

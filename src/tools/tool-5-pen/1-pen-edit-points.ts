@@ -1,5 +1,5 @@
 import { type Getter, type Setter } from "jotai";
-import { type Matrix, type Point, type SubPath, applyMatrix, deleteAnchors, distance, findNode, insertAnchor, matrixScale, nearestSegment, pathDataToSubpaths, subpathsToPathData } from "@/svg-core";
+import { type Matrix, type Point, type SubPath, applyMatrix, deleteAnchors, distance, editableSubpaths, findNode, insertAnchor, matrixScale, nearestSegment, writeEditablePath } from "@/svg-core";
 import { docPrecision, docState, getNodeProxy } from "@/store/3-document";
 import { type PenDraft, penDraftAtom, selectionAtom } from "@/store/4-editor";
 import { type ToolPointerEvent } from "../9-types-tool-def";
@@ -62,7 +62,7 @@ function selectionAction(get: Getter, e: Pick<ToolPointerEvent, 'doc'>): PenActi
         if (node?.kind !== 'path' || !m) {
             continue;
         }
-        const subs = pathDataToSubpaths(node.d);
+        const subs = editableSubpaths(node);
         subs.forEach((sub, si) => {
             sub.anchors.forEach((a, ai) => {
                 const dist = distance(applyMatrix(m.ctm, a), e.doc);
@@ -99,7 +99,7 @@ export function penAnchorAt(get: Getter, p: Point): { nodeId: string; key: strin
         if (node?.kind !== 'path' || !m) {
             continue;
         }
-        pathDataToSubpaths(node.d).forEach((sub, si) => sub.anchors.forEach((a, ai) => {
+        editableSubpaths(node).forEach((sub, si) => sub.anchors.forEach((a, ai) => {
             const dist = distance(applyMatrix(m.ctm, a), p);
             if (dist <= tolerance && (!best || dist < best.dist)) {
                 best = { nodeId, key: `${si}:${ai}`, dist };
@@ -126,7 +126,7 @@ function nearestAnchor(sub: SubPath, ctm: Matrix, p: Point, tolerance: number): 
 export function writeDraft(set: Setter, draft: PenDraft): void {
     const loc = findNode(docState.doc, draft.nodeId);
     if (loc?.node.kind === 'path') {
-        loc.node.d = subpathsToPathData(draft.subpaths, docPrecision());
+        writeEditablePath(loc.node, draft.subpaths, docPrecision());
     }
     set(penDraftAtom, { ...draft });
 }
@@ -152,7 +152,7 @@ export function editPathPoints(action: Extract<PenAction, { type: 'add' | 'delet
     if (loc?.node.kind !== 'path') {
         return true;
     }
-    let subs = pathDataToSubpaths(loc.node.d);
+    let subs: SubPath[] = editableSubpaths(loc.node);
     if (action.type === 'add') {
         insertAnchor(subs, action.si, action.seg, action.t);
     } else {
@@ -162,6 +162,6 @@ export function editPathPoints(action: Extract<PenAction, { type: 'add' | 'delet
         loc.siblings.splice(loc.index, 1);
         return false;
     }
-    loc.node.d = subpathsToPathData(subs, docPrecision());
+    writeEditablePath(loc.node, subs, docPrecision());
     return true;
 }

@@ -5,9 +5,8 @@ import { toast } from "sonner";
 
 import {
     type Matrix, type Point, type ShapeNode, type SubPath, type SvgDoc, type SvgNode, applyMatrix, applyShapeHandle, applyToVector,
-    constrain45, deleteAnchors, findNode, getAnchor, getShapeHandles, insertAnchor, isShapeNode, matrixScale, moveAnchor, nearestSegment,
-    nodeCtm, parseAnchorKey, pathDataToSubpaths, pullHandles, rectContainsPoint, rectFromCorners, setHandle, subpathsToPathData,
-    toggleAnchorKind, walkNodes,
+    constrain45, deleteAnchors, editableSubpaths, findNode, getAnchor, getShapeHandles, insertAnchor, isShapeNode, matrixScale, moveAnchor, nearestSegment,
+    nodeCtm, parseAnchorKey, pullHandles, rectContainsPoint, rectFromCorners, setHandle, toggleAnchorKind, walkNodes, writeEditablePath,
 } from "@/svg-core";
 import { commitHistory, docPrecision, docState, getNodeProxy, replaceNode } from "@/store/3-document";
 import { ToolId, anchorsOfNode, lassoAtom, marqueeAtom, nodeAnchorKey, pointFocusAtom, screenToDoc, selectedAnchorsAtom, selectionAtom, setActiveToolAtom, splitNodeAnchorKey, viewportAtom } from "@/store/4-editor";
@@ -21,6 +20,7 @@ import { modifierHint } from "../0-shared/5-hint";
 import { type MoveGesture, beginMove, endMove, moveAltKey, pastThreshold, updateMove } from "../0-shared/3-move-gesture";
 import { type SnapAxis, clearSnapGuides } from "@/tools/2-1-core-snapping";
 import { type PointSnapSession, beginPointSnap, endPointSnap, handleTargetKey, updatePointSnap, updatePointSnapOverGrid } from "@/tools/2-2-core-snapping-points";
+import { cancelCornerGesture, cornerCursorAtom, cornerHint, cornerPointerDown, cornerPointerMove, cornerPointerUp, setCornerHoverAtom } from "@/tools/4-core-corners";
 import { pointsCursorAtom, pointsDraggingAtom, resolvePointsHover, setPointsHoverAtom } from "./2-points-cursor";
 
 const M = MODIFIERS.points;
@@ -33,20 +33,21 @@ export const pointsTool: ToolDef = {
     shortcut: 'a',
     altShortcut: '2',
     icon: IconPointer_1_2_Direct,
-    hint: ({ held, dragging }) => (
-        dragging
+    hint: ({ get, held, dragging }) => (
+        cornerHint(get) ?? (dragging
             ? 'Release to finish'
             : modifierHint(held,
-                'Drag points and handles · [Shift] add · [Alt] break handle or suspend snap · [Ctrl] add/delete point', {
+                'Drag points and handles · Drag a corner widget to round corners · [Shift] add · [Alt] break handle or suspend snap · [Ctrl] add/delete point', {
                 shift: '[Shift] Click to add or remove · Drag a handle to snap to 45°',
-                alt: '[Alt] Click a path to select all its points · Drag a point to pull out handles · Drag a handle to move it alone · While moving an element, turn snapping off · on empty canvas, drag to lasso',
+                alt: '[Alt] Click a path to select all its points · Drag a point to pull out handles · Drag a handle to move it alone · Click a corner widget to change its type · While moving an element, turn snapping off · on empty canvas, drag to lasso',
                 ctrl: '[Ctrl] Click a segment to add a point · Click a point to delete it',
-            })
+            }))
     ),
     cursor: 'default', // fallback, the cursor classes below take precedence
-    getCursor: (get) => get(pointsCursorAtom),
+    getCursor: (get) => get(cornerCursorAtom) ?? get(pointsCursorAtom),
 
     onPointerHover({ get, set }, e) {
+        set(setCornerHoverAtom, e.target);
         const hover = resolvePointsHover(get, e);
         set(setPointsHoverAtom, hover);
         if (!hover.anchor && !hover.handle) {
@@ -56,6 +57,7 @@ export const pointsTool: ToolDef = {
 
     onPointerLeave({ set }) {
         set(setPointsHoverAtom, null);
+        set(setCornerHoverAtom, null);
         set(pointFocusAtom, null);
     },
 
@@ -63,6 +65,9 @@ export const pointsTool: ToolDef = {
         set(pointsDraggingAtom, false);
         set(setPointsHoverAtom, null);
         set(pointFocusAtom, null);
+        if (cornerPointerDown(get, set, e)) {
+            return;
+        }
         const selection = get(selectionAtom);
         const selectedAnchors = get(selectedAnchorsAtom);
         let target = e.target;
@@ -194,7 +199,7 @@ export const pointsTool: ToolDef = {
     },
 
     onPointerMove({ get, set }, e) {
-        if (!gesture) {
+        if (cornerPointerMove(get, set, e) || !gesture) {
             return;
         }
         switch (gesture.type) {
@@ -249,6 +254,9 @@ export const pointsTool: ToolDef = {
         set(pointsDraggingAtom, false);
         clearSnapGuides();
         endPointSnap(set);
+        if (cornerPointerUp(get, set)) {
+            return;
+        }
         if (gesture) {
             switch (gesture.type) {
                 case 'anchors':
@@ -278,8 +286,10 @@ export const pointsTool: ToolDef = {
     },
 
     onDeactivate({ set }) {
+        cancelCornerGesture(set);
         set(pointsDraggingAtom, false);
         set(setPointsHoverAtom, null);
+        set(setCornerHoverAtom, null);
         set(pointFocusAtom, null);
     },
 
@@ -427,7 +437,7 @@ function beginAnchorsGesture(keys: string[], e: ToolPointerEvent, grab?: { get: 
             continue;
         }
         if (node.kind === 'path') {
-            originals.set(nodeId, { kind: 'path', subs: pathDataToSubpaths(node.d), inv: m.inv });
+            originals.set(nodeId, { kind: 'path', subs: editableSubpaths(node), inv: m.inv });
         } else if (isShapeNode(node)) {
             originals.set(nodeId, { kind: 'shape', node, inv: m.inv, ctm: m.ctm });
         }
@@ -535,9 +545,10 @@ function cloneNodeSnapshot(id: string): SvgNode | undefined {
     return loc && structuredClone(snapshot(loc.node) as SvgNode);
 }
 
+/** Anchors Direct selection edits: the sharp outline of a path with live corners, otherwise the anchors of its `d` */
 function pathSubpaths(id: string): SubPath[] | undefined {
     const node = getNodeProxy(id);
-    return node?.kind === 'path' ? pathDataToSubpaths(node.d) : undefined;
+    return node?.kind === 'path' ? editableSubpaths(node) : undefined;
 }
 
 function writePath(id: string, subs: SubPath[]): void {
@@ -549,7 +560,7 @@ function writePath(id: string, subs: SubPath[]): void {
         loc.siblings.splice(loc.index, 1);
         return;
     }
-    loc.node.d = subpathsToPathData(subs, docPrecision());
+    writeEditablePath(loc.node, subs, docPrecision());
 }
 
 /** Selects every point of a path element (and the element itself); false if it has no points */
@@ -649,7 +660,7 @@ function collectAnchorCandidates(isolated?: string | readonly string[] | null): 
             }
             const ctm = nodeCtm(loc);
             if (node.kind === 'path') {
-                pathDataToSubpaths(node.d).forEach(
+                editableSubpaths(node).forEach(
                     (s, si) => s.anchors.forEach((a, ai) => rv.push({ full: nodeAnchorKey(node.id, `${si}:${ai}`), nodeId: node.id, doc: applyMatrix(ctm, a) }))
                 );
             } else if (isShapeNode(node)) {

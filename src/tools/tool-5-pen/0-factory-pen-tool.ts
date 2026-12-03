@@ -1,6 +1,6 @@
 import { PenTool } from "lucide-react";
 import { type Getter, type Setter } from "jotai";
-import { type Anchor, type Point, type SubPath, applyMatrix, constrain45, findNode, newNodeId, parseAnchorKey, pathDataToSubpaths, pullHandles, subpathsToPathData } from "@/svg-core";
+import { type Anchor, type Point, type SubPath, applyMatrix, constrain45, editableSubpaths, findNode, newNodeId, parseAnchorKey, pullHandles, subpathsToPathData } from "@/svg-core";
 import { commitHistory, docPrecision, docState, getNodeProxy } from "@/store/3-document";
 import { ToolId, penDraftAtom, pointFocusAtom, selectionAtom, setSelectionAtom } from "@/store/4-editor";
 import { newShapeStyleAtom } from "@/store/2-persist";
@@ -78,7 +78,7 @@ export const penTool: ToolDef = {
             if (action?.type === 'continue') {
                 const node = getNodeProxy(action.nodeId);
                 if (node?.kind === 'path') {
-                    const subs = pathDataToSubpaths(node.d);
+                    const subs = editableSubpaths(node);
                     const [si, ai] = parseAnchorKey(action.key);
                     const sub = subs[si];
                     if (sub) {

@@ -11,6 +11,7 @@ import { Section_Actions } from "./2-3-section-actions";
 import { Section_Opacity } from "./1-6-section-opacity";
 import { Section_Align } from "./2-2-section-align";
 import { PropertiesSeparator } from "../2-props-panel-controls/6-separator";
+import { Section_PathCorners } from "../7-path-corners/0-section-path-corners";
 
 //---------------------------------------------------------------------------
 // Types
@@ -58,6 +59,7 @@ export const PROPERTY_SECTIONS: readonly PropertySection[] = [
     { id: 'dash',         /**/ appliesTo: always,                                                       /**/ Component: Section_Dash },
     { id: 'cap-join',     /**/ appliesTo: someKind('path', 'line', 'polyline', 'polygon', 'rect', 'g'), /**/ Component: Section_CapsJoins },
     { id: 'rect-corners', /**/ appliesTo: someKind('rect'),                                             /**/ Component: Section_RectCorners },
+    { id: 'path-corners', /**/ appliesTo: someKind('path'),                                             /**/ Component: Section_PathCorners, selectionOnly: true },
     { id: 'opacity',      /**/ appliesTo: always,                                                       /**/ Component: Section_Opacity },
     { id: 'align',        /**/ appliesTo: multiple,                                                     /**/ Component: Section_Align, selectionOnly: true },
     { id: 'bbox',         /**/ appliesTo: always,                                                       /**/ Component: Section_BBox, selectionOnly: true },

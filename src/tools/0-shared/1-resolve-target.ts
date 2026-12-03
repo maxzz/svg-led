@@ -20,6 +20,8 @@ export function resolveTarget(el: Element | null): CanvasTarget {
                 return { type: 'handle', nodeId: d.nid!, key: d.key!, side: d.side === 'in' ? 'in' : 'out' };
             case 'shape-handle':
                 return { type: 'shape-handle', nodeId: d.nid!, key: d.key! };
+            case 'corner':
+                return { type: 'corner', nodeId: d.nid!, key: d.key! };
             case 'resize':
                 return { type: 'resize', handle: d.handle as ResizeHandle };
             case 'rotate':

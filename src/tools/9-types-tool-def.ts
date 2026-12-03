@@ -83,6 +83,7 @@ export type CanvasTarget =
     | { type: 'anchor'; nodeId: string; key: string; }                         // key "si:ai"
     | { type: 'handle'; nodeId: string; key: string; side: 'in' | 'out'; }
     | { type: 'shape-handle'; nodeId: string; key: string; }
+    | { type: 'corner'; nodeId: string; key: string; }                         // corner widget; key "si:ai" or "f:si:ai" (see NodeCorner)
     | { type: 'resize'; handle: ResizeHandle; }
     | { type: 'rotate'; }; // just outside the selection frame, past the resize grips
 

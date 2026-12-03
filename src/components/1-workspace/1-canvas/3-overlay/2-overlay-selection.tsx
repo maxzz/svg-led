@@ -58,7 +58,11 @@ const CORNERS: [ResizeHandle, number, number][] = [['nw', 0, 0], ['ne', 1, 0], [
 function DragTooltip() {
     const rotate = useAtomValue(rotateReadoutAtom);
     const scale = useAtomValue(scaleReadoutAtom);
-    const readout = rotate ?? scale;
+    return <ReadoutTooltip readout={rotate ?? scale} />;
+}
+
+/** A drag readout label next to the pointer (screen coordinates), kept inside the canvas */
+export function ReadoutTooltip({ readout }: { readout: { x: number; y: number; label: string; } | null; }) {
     const canvas = useAtomValue(canvasSizeAtom);
     if (!readout) {
         return null;

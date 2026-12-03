@@ -8,6 +8,7 @@ import { FindOnCanvasDialog } from "@/components/4-dialogs/8-8-find-on-canvas/0-
 import { ScrapsDialog } from "@/components/4-dialogs/8-9-scraps/0-scraps-dialog";
 import { OffsetPathDialog } from "@/components/4-dialogs/8-10-offset-path/0-offset-path-dialog";
 import { ExportDialog } from "@/components/4-dialogs/8-11-export/0-export-dialog";
+import { CornersDialog } from "@/components/4-dialogs/8-12-corners/0-corners-dialog";
 
 export function AllDialogs() {
     return (<>
@@ -21,5 +22,6 @@ export function AllDialogs() {
         <ScrapsDialog />
         <OffsetPathDialog />
         <ExportDialog />
+        <CornersDialog />
     </>);
 }

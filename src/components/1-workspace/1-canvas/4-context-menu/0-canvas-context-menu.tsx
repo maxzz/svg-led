@@ -2,11 +2,11 @@ import { type ReactNode } from "react";
 import { useAtomValue, useSetAtom } from "jotai";
 import { snapshot, useSnapshot } from "valtio";
 import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from "@/ui/shadcn/context-menu";
-import { ArrowDown, ArrowDownToLine, ArrowUp, ArrowUpToLine, ClipboardPaste, Combine, Copy, CopyPlus, Expand, FileCode, FlipHorizontal, FlipVertical, Group, ImageDown, Layers, Moon, PaintBucket, Pipette, Radius, Scan, Scissors, Spline, SquareDashedMousePointer, Split, Trash, Ungroup, Waypoints } from "lucide-react";
+import { ArrowDown, ArrowDownToLine, ArrowUp, ArrowUpToLine, ClipboardPaste, Combine, Copy, CopyPlus, Expand, FileCode, FlipHorizontal, FlipVertical, Group, ImageDown, Layers, Moon, PaintBucket, Pipette, Radius, Scan, Scissors, Spline, Square, SquareDashed, SquareDashedMousePointer, SquareRoundCorner, Split, Trash, Ungroup, Waypoints } from "lucide-react";
 import { appSettings } from "@/store/1-ui-settings";
 import { IconPointer_1_1_Selection } from "@/ui/icons/normal/svg-led";
 
-import { ActionItem, CommandCheckItem, CommandItem, SEP, SubMenu, renderEntries } from "./8-context-menu-ui";
+import { ActionItem, CommandCheckItem, CommandItem, type MenuEntry, SEP, SubMenu, renderEntries } from "./8-context-menu-ui";
 import { canvasMenuKindAtom } from "./9-context-menu-atoms";
 
 import { type SvgDoc, type SvgNode, findNode, isCompoundPath, isShapeNode } from "@/svg-core";
@@ -14,6 +14,7 @@ import { docState, isPointEditable } from "@/store/3-document";
 import { ToolId, copiedStyleAtom, selectedAnchorsAtom, selectionAtom, setActiveToolAtom, setMenuHintAtom } from "@/store/4-editor";
 import { canIsolateSelectionAtom } from "@/store/6-layers";
 import { deleteSelectedAnchors, toggleSelectedAnchors } from "@/tools/tool-3-points";
+import { pickedCornersAtom } from "@/tools/4-core-corners";
 
 /**
  * Wraps the canvas. Right-click is handled by openCanvasMenuAtom on the canvas (it picks the menu kind);
@@ -92,6 +93,7 @@ function Entries_ToolSelection() {
     const hasCompound = nodes.some((n) => isCompoundPath(n));
     const canEditPoints = selection.length === 1 && isPointEditable(selection[0]);
     const canIsolate = useAtomValue(canIsolateSelectionAtom);
+    const hasCorners = useAtomValue(pickedCornersAtom).length > 0;
 
     return renderEntries([
         <CommandItem id="edit.cut" icon={<Scissors className={iconClasses} />} />,
@@ -112,6 +114,7 @@ function Entries_ToolSelection() {
         hasShape && <CommandItem id="object.convertToPath" icon={<Spline className={iconClasses} />} />,
         hasPath && <CommandItem id="object.expand" icon={<Expand className={iconClasses} />} />,
         hasPath && <CommandItem id="object.offsetPath" icon={<Radius className={iconClasses} />} />,
+        ...cornerEntries(hasCorners),
         canEditPoints && <CommandItem id="object.editPoints" icon={<Waypoints className={iconClasses} />} />,
         canIsolate && <CommandItem id="object.isolate" icon={<Scan className={iconClasses} />} />,
         SEP,
@@ -152,6 +155,7 @@ function Entries_ToolPoints() {
 
     const doc = snapshot(docState).doc as SvgDoc;
     const hasPath = selection.some((id) => findNode(doc, id)?.node.kind === 'path');
+    const hasCorners = useAtomValue(pickedCornersAtom).length > 0;
 
     return renderEntries([
         hasAnchors && (
@@ -174,6 +178,9 @@ function Entries_ToolPoints() {
         ),
         hasAnchors && SEP,
 
+        ...cornerEntries(hasCorners),
+        SEP,
+
         hasPath && <CommandItem id="object.expand" icon={<Expand className={iconClasses} />} />,
         hasPath && <CommandItem id="object.offsetPath" icon={<Radius className={iconClasses} />} />,
         hasPath && SEP,
@@ -186,6 +193,17 @@ function Entries_ToolPoints() {
             onSelect={() => setTool(ToolId.select)}
         />,
     ]);
+}
+
+/** Corner rounding of the picked corners of the selected paths; empty when they have no corners */
+function cornerEntries(hasCorners: boolean): MenuEntry[] {
+    return hasCorners
+        ? [
+            <CommandItem id="object.corners" icon={<SquareRoundCorner className={iconClasses} />} />,
+            <CommandItem id="object.removeCornerRounding" icon={<Square className={iconClasses} />} />,
+            <CommandItem id="object.expandCorners" icon={<SquareDashed className={iconClasses} />} />,
+        ]
+        : [];
 }
 
 const iconClasses = "size-4";

@@ -4,6 +4,7 @@ import { parseTransform } from "../2-parse/3-parse-transform";
 import { applyMatrix, invert, isAxisAligned, isIdentity, isSimilarity, matrixToString, multiply } from "../4-geometry/1-matrix";
 import { makeFmt } from "../3-serialize/1-format";
 import { getPresentation, isPaintVisible, setPresentation } from "../8-style/1-presentation";
+import { transformLiveCornersPath } from "../9-corners/5-live-corners";
 import { transformPathData } from "./1-transform-path";
 
 /**
@@ -116,7 +117,7 @@ function bakeGeometry(node: SvgNode, m: Matrix, precision: number): SvgNode | un
 
     switch (node.kind) {
         case 'path':
-            return { ...structuredClone(node), d: transformPathData(node.d, m, precision) };
+            return transformLiveCornersPath(node, m, precision) ?? { ...structuredClone(node), d: transformPathData(node.d, m, precision) };
 
         case 'line': {
             const p1 = t(node.x1, node.y1);

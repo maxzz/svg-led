@@ -41,6 +41,8 @@ export const CANVAS_ROWS: ShortcutRowData[] = [
     { label: 'Pen: remove the last point while drawing', shortcuts: ['Backspace', 'Delete'] },
     { label: 'Pen: finish the path', shortcuts: ['Enter', 'Esc'] },
     { label: 'Double-click an object to isolate it; double-click outside the isolated objects to leave isolation', shortcuts: ['Double-click'] },
+    { label: 'Corner widget: drag into the corner to round it, back to the corner to make it sharp', shortcuts: ['Drag'] },
+    { label: 'Corner widget: open the Corners dialog (type and radius)', shortcuts: ['Double-click'] },
     { label: 'Scraps list: move between scraps', shortcuts: ['Arrows', 'Home', 'End'] },
     { label: 'Scraps list: load the selected scrap', shortcuts: ['Enter'] },
     { label: 'Scraps list: rename the selected scrap', shortcuts: ['F2'] },

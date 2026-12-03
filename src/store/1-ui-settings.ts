@@ -73,6 +73,7 @@ export interface PropertySectionsSettings {
     strokeStyleOpen: boolean;    // "Stroke style" section is expanded
     opacityOpen: boolean;        // "Opacity" section is expanded
     cornersOpen: boolean;        // "Corner radius" section is expanded
+    pathCornersOpen: boolean;    // "Path corners" section is expanded
     bboxOpen: boolean;           // "Position and size" section is expanded
     capsJoinsOpen: boolean;      // "Line caps and joins" section is expanded
     viewBoxFileOpen: boolean;    // "File" section in the ViewBox settings is expanded
@@ -134,6 +135,7 @@ const DEFAULT_SETTINGS: AppSettings = {
         strokeStyleOpen: true,
         opacityOpen: true,
         cornersOpen: true,
+        pathCornersOpen: true,
         bboxOpen: false,
         capsJoinsOpen: false,
         viewBoxFileOpen: false,
