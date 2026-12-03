@@ -17,6 +17,7 @@ import { type MoveGesture, beginMove, endMove, moveAltKey, pastThreshold, update
 import { hitTestOutlines, docTolerance } from "../0-shared/2-tool-helpers";
 import { selectionUnitId } from "../0-shared/4-group-units";
 import { clearSnapGuides, collectSnapTargets, setSnapGuides, snapActive, snapBox, snapThreshold } from "../2-1-core-snapping";
+import { cancelCornerGesture, cornerCursorAtom, cornerHint, cornerPointerDown, cornerPointerMove, cornerPointerUp, setCornerHoverAtom } from "../4-core-corners";
 import { LASSO_STEP_PX, type Polyline, lassoHits, simplifyLasso } from "./2-lasso";
 
 /** True while a move gesture drags the selection. The hover state is cleared on pointer down, so the cursor needs this to keep the move icon during the drag. */
@@ -41,18 +42,22 @@ export const selectTool: ToolDef = {
     shortcut: 'v',
     altShortcut: '1',
     icon: IconPointer_1_1_Selection,
-    hint: ({ held, dragging }) => (
-        dragging
+    hint: ({ get, held, dragging }) => (
+        cornerHint(get) ?? (dragging
             ? '' //'Release to finish'
             : modifierHint(held,
                 'Click to select, drag to move · Drag just outside the frame to rotate · Double-click an object to isolate it · [Shift] add · [Alt] copy, suspend snap, or lasso · [Ctrl] deep select', {
                 shift: '[Shift] Click to add or remove · Drag along one axis · Rotate in 15° steps',
-                alt: '[Alt] Drag an element to copy · While moving, turn snapping off (after a copy, release Alt and press it again) · on empty canvas, drag to lasso',
+                alt: '[Alt] Drag an element to copy · While moving, turn snapping off (after a copy, release Alt and press it again) · Click a corner widget to change its type · on empty canvas, drag to lasso',
                 ctrl: '[Ctrl] Click to select an element inside groups · Drag snaps to other elements',
-            })
+            }))
     ),
     cursor: 'default', // fallback, the cursor classes below take precedence
     getCursor(get) {
+        const corner = get(cornerCursorAtom);
+        if (corner) {
+            return corner;
+        }
         const resizing = get(resizeCursorAtom);
         if (resizing) {
             return resizing;
@@ -76,6 +81,10 @@ export const selectTool: ToolDef = {
     },
 
     onPointerDown({ get, set }, e) {
+        if (cornerPointerDown(get, set, e)) {
+            set(rotateCursorAtom, null);
+            return;
+        }
         const selection = get(selectionAtom);
         let target = e.target;
 
@@ -187,7 +196,7 @@ export const selectTool: ToolDef = {
     },
 
     onPointerMove({ get, set }, e) {
-        if (!gesture) {
+        if (cornerPointerMove(get, set, e) || !gesture) {
             return;
         }
         switch (gesture.type) {
@@ -232,16 +241,21 @@ export const selectTool: ToolDef = {
     },
 
     onPointerHover({ get, set }, e) {
+        set(setCornerHoverAtom, e.target);
         syncRotateCursor(get, set, e.screen, null);
     },
 
     onPointerLeave({ get, set }) {
         if (!get(toolGestureActiveAtom)) {
             set(rotateCursorAtom, null);
+            set(setCornerHoverAtom, null);
         }
     },
 
     onPointerUp({ get, set }, e) {
+        if (cornerPointerUp(get, set)) {
+            return;
+        }
         clearSnapGuides();
         set(movingSelectionAtom, false);
         set(resizeCursorAtom, null);
@@ -284,6 +298,8 @@ export const selectTool: ToolDef = {
     },
 
     onDeactivate({ set }) {
+        cancelCornerGesture(set);
+        set(setCornerHoverAtom, null);
         const g = gesture;
         if (g && (g.type === 'rotate' || g.type === 'resize')) {
             clearSnapGuides();

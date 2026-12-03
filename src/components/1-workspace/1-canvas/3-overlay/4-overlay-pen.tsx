@@ -1,5 +1,5 @@
 import { useAtomValue } from "jotai";
-import { type Anchor, type SvgDoc, applyMatrix, findNode, getAnchor, pathDataToSubpaths } from "@/svg-core";
+import { type Anchor, type SvgDoc, applyMatrix, editableSubpaths, findNode, getAnchor } from "@/svg-core";
 import { useDocSnapshot } from "@/store/3-document";
 import { penDraftAtom, pointerDocAtom, selectionAtom, viewportAtom } from "@/store/4-editor";
 import { penConvertingAnchorAtom } from "@/tools/tool-5-pen/2-pen-convert-anchor";
@@ -39,7 +39,7 @@ export function Overlay_Pen() {
         return null;
     }
 
-    const subs = screenSubpaths(pathDataToSubpaths(loc.node.d), m);
+    const subs = screenSubpaths(editableSubpaths(loc.node), m);
     const sub = subs[draft.si];
     const last = sub?.anchors[sub.anchors.length - 1];
     const p = pointer && applyMatrix(viewportMatrix(vp), pointer);
@@ -103,7 +103,7 @@ function SelectedPathAnchors({ doc, ids }: { doc: SvgDoc; ids: string[]; }) {
                 if (!loc || !m) {
                     return null;
                 }
-                const subs = loc.node.kind === 'path' ? screenSubpaths(pathDataToSubpaths(loc.node.d), m) : [];
+                const subs = loc.node.kind === 'path' ? screenSubpaths(editableSubpaths(loc.node), m) : [];
                 return (
                     <g key={id}>
                         <Outline d={outlineScreenD(loc.node, m)} />
@@ -148,7 +148,7 @@ function ConvertingHandles({ doc }: { doc: SvgDoc; }) {
         return null;
     }
 
-    const anchor = getAnchor(screenSubpaths(pathDataToSubpaths(loc.node.d), m), converting.key);
+    const anchor = getAnchor(screenSubpaths(editableSubpaths(loc.node), m), converting.key);
     return anchor ? <AnchorHandles anchor={anchor} /> : null;
 }
 

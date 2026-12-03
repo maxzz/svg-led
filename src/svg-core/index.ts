@@ -27,3 +27,4 @@ export * from "./7-ops/6-offset-path";
 export * from "./7-ops/7-defs-items";
 export * from "./7-ops/8-defs-item-edits";
 export * from "./8-style/1-presentation";
+export * from "./9-corners";

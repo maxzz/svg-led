@@ -116,6 +116,11 @@ describe("editor states", () => {
             '',
         ].join('\n'));
     });
+
+    it("strips the live-corner attributes and keeps the rounded d", () => {
+        const svg = '<svg><path d="M0 0 L5 0 C7.761 0 10 2.239 10 5 L10 10 Z" data-corners="0 5 0" data-corners-path="M0 0 L10 0 L10 10 Z"/></svg>';
+        expect(stripInternalStates(svg)).toBe('<svg>\n    <path d="M0 0 L5 0 C7.761 0 10 2.239 10 5 L10 10 Z"/>\n</svg>\n');
+    });
 });
 
 describe("format SVG", () => {

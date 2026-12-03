@@ -19,15 +19,17 @@ export const MODIFIERS = {
         rotateSnap: 'shift',             // drag outside the frame rotates in 15° steps
         invertSelectionMode: 'ctrl',     // Ctrl while dragging a marquee flips Inclusive/Exclusive
         lassoSelect: 'alt',              // Alt on empty canvas drags a lasso; pressing or releasing Alt mid-drag switches
+        cornerKind: 'alt',               // Alt+click on a corner widget: round -> inverted round -> chamfer
     },
     points: {
-        toggleAnchor: 'shift',           // Shift+click adds or removes an anchor
+        toggleAnchor: 'shift',           // Shift+click adds or removes an anchor (or the corner of a widget)
         constrainAngle: 'shift',         // handles snap to 45 degrees
         breakHandle: 'alt',              // Alt+drag on a handle moves it alone (smooth -> cusp)
         suspendSnap: 'alt',              // Alt while moving an element turns snapping off until released
         convertAnchor: 'alt',            // Alt+click toggles corner/smooth, Alt+drag pulls out handles
         addDeletePoint: 'ctrl',          // Ctrl+click on a segment adds, on an anchor deletes
         lassoSelect: 'alt',              // Alt on empty canvas drags a lasso; pressing or releasing Alt mid-drag switches
+        cornerKind: 'alt',               // Alt+click on a corner widget: round -> inverted round -> chamfer
     },
     pen: {
         breakHandle: 'alt',              // Alt while dragging moves only the outgoing handle
@@ -60,15 +62,17 @@ export const MODIFIER_DESCRIPTIONS: ModifierDescriptions = {
         rotateSnap: 'drag just outside the selection to rotate in steps of 15°',
         invertSelectionMode: 'drag a selection marquee to use the opposite of the Inclusive/Exclusive option',
         lassoSelect: 'drag on empty canvas to select with a lasso; press or release mid-drag to switch to and from the marquee',
+        cornerKind: 'click a corner widget to change the corner type: round, inverted round, chamfer',
     },
     points: {
-        toggleAnchor: 'click to add or remove an anchor from the selection',
+        toggleAnchor: 'click to add or remove an anchor (or the corner of a widget) from the selection',
         constrainAngle: 'drag a handle to snap its angle to 45°',
         breakHandle: 'drag a handle to move it alone (smooth becomes cusp)',
         suspendSnap: 'while dragging an element, turn snapping off until Alt is released',
         convertAnchor: 'click an anchor to toggle corner and smooth, drag to pull out handles',
         addDeletePoint: 'click a segment to add an anchor, click an anchor to delete it',
         lassoSelect: 'drag on empty canvas to select points with a lasso; press or release mid-drag to switch to and from the rubber band',
+        cornerKind: 'click a corner widget to change the corner type: round, inverted round, chamfer',
     },
     shapes: {
         constrain: 'draw a square, a circle or a 45° line',

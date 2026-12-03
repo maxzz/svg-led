@@ -1,6 +1,6 @@
 import { atom, type Getter } from "jotai";
 
-import { type Point, applyMatrix, matrixScale, nearestSegment, pathDataToSubpaths } from "@/svg-core";
+import { type Point, applyMatrix, editableSubpaths, matrixScale, nearestSegment } from "@/svg-core";
 import { getNodeProxy } from "@/store/3-document";
 import { heldKeysAtom, selectionAtom } from "@/store/4-editor";
 import { getIsolationScope } from "@/store/6-layers";
@@ -92,7 +92,7 @@ function nearSegment(get: Getter, nodeIds: readonly string[], p: Point): boolean
         if (node?.kind !== 'path' || !m) {
             continue;
         }
-        const hit = nearestSegment(pathDataToSubpaths(node.d), applyMatrix(m.inv, p));
+        const hit = nearestSegment(editableSubpaths(node), applyMatrix(m.inv, p));
         if (hit && hit.dist * matrixScale(m.ctm) <= tolerance) {
             return true;
         }

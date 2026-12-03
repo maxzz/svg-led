@@ -4,6 +4,7 @@ import { nodeOwnMatrix } from "../1-model/3-tree";
 import { type PathSeg, parsePathData } from "../2-parse/2-parse-path-data";
 import { serializePathSegs } from "../3-serialize/2-serialize-path";
 import { invert, multiply } from "../4-geometry/1-matrix";
+import { stripCornerAttrs } from "../9-corners/5-live-corners";
 import { transformSegs } from "./1-transform-path";
 
 //---------------------------------------------------------------------------
@@ -55,11 +56,13 @@ export function combinePaths(paths: readonly PathNode[], precision: number): Pat
         }
     }
 
+    const attrs = { ...base.attrs };
+    stripCornerAttrs(attrs); // the joined geometry is plain: live corners of the parts are kept as drawn
     return {
         id: newNodeId(),
         kind: 'path',
         d: serializePathSegs(segs, precision),
-        attrs: { ...base.attrs },
+        attrs,
     };
 }
 
@@ -70,6 +73,7 @@ export function combinePaths(paths: readonly PathNode[], precision: number): Pat
 export function releaseCompoundPath(node: PathNode, precision: number): PathNode[] {
     return splitSubpathSegs(parsePathData(node.d)).map((group, i) => {
         const attrs = { ...node.attrs };
+        stripCornerAttrs(attrs);
         if (i > 0) {
             delete attrs.id;
         }

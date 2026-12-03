@@ -1,5 +1,5 @@
 import { snapshot } from "valtio";
-import { type PathNode, type SvgNode, findNode, newNodeId, offsetPathData, pathFillRule, type OffsetPathOptions } from "@/svg-core";
+import { type PathNode, type SvgNode, findNode, newNodeId, offsetPathData, pathFillRule, stripCornerAttrs, type OffsetPathOptions } from "@/svg-core";
 import { commitHistory, docPrecision, docState } from "@/store/3-document";
 
 /**
@@ -29,6 +29,7 @@ export function applyOffsetPaths(ids: readonly string[], options: OffsetPathOpti
         }
         const attrs = { ...src.attrs };
         delete attrs.id;
+        stripCornerAttrs(attrs);
         plans.push({
             siblings: loc.siblings,
             index: loc.index,

@@ -1,5 +1,5 @@
 import { type Getter, type Setter, atom } from "jotai";
-import { type Matrix, type Point, type SubPath, applyMatrix, constrain45, findNode, getAnchor, parseAnchorKey, pathDataToSubpaths, pullHandles, subpathsToPathData, toggleAnchorKind } from "@/svg-core";
+import { type Matrix, type Point, type SubPath, applyMatrix, constrain45, editableSubpaths, findNode, getAnchor, parseAnchorKey, pullHandles, toggleAnchorKind, writeEditablePath } from "@/svg-core";
 import { commitHistory, docPrecision, docState, getNodeProxy } from "@/store/3-document";
 import { penDraftAtom, pointFocusAtom } from "@/store/4-editor";
 import { type ToolPointerEvent } from "../9-types-tool-def";
@@ -47,7 +47,7 @@ export function beginConvertAnchor(get: Getter, set: Setter, e: ToolPointerEvent
     const draft = get(penDraftAtom);
     const onDraft = draft?.nodeId === hit.nodeId;
     const node = getNodeProxy(hit.nodeId);
-    const subs = onDraft ? structuredClone(draft.subpaths) : node?.kind === 'path' ? pathDataToSubpaths(node.d) : undefined;
+    const subs = onDraft ? structuredClone(draft.subpaths) : node?.kind === 'path' ? editableSubpaths(node) : undefined;
     if (!subs) {
         return false;
     }
@@ -111,6 +111,6 @@ function write(get: Getter, set: Setter, g: ConvertGesture, subs: SubPath[]): vo
     }
     const loc = findNode(docState.doc, g.nodeId);
     if (loc?.node.kind === 'path') {
-        loc.node.d = subpathsToPathData(subs, docPrecision());
+        writeEditablePath(loc.node, subs, docPrecision());
     }
 }

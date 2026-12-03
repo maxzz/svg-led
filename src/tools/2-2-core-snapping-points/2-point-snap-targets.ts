@@ -1,7 +1,7 @@
 import { type Getter } from "jotai";
 import { snapshot } from "valtio";
 
-import { type SvgDoc, applyMatrix, findNode, getShapeHandles, isShapeNode, nodeCtm, pathDataToSubpaths, walkNodes } from "@/svg-core";
+import { type SvgDoc, applyMatrix, editableSubpaths, findNode, getShapeHandles, isShapeNode, nodeCtm, walkNodes } from "@/svg-core";
 import { docState, nodeDocBBox } from "@/store/3-document";
 import { anchorsOfNode, nodeAnchorKey, selectedAnchorsAtom, selectionAtom } from "@/store/4-editor";
 import { getIsolationScope, isPickable } from "@/store/6-layers";
@@ -49,7 +49,7 @@ export function collectPointTargets(get: Getter, exclude: PointSnapExclude): Poi
 
         if (node.kind === 'path') {
             const selected = anchorsOfNode(selectedAnchors, node.id);
-            pathDataToSubpaths(node.d).forEach(
+            editableSubpaths(node).forEach(
                 (s, si) => {
                     const n = s.anchors.length;
                     s.anchors.forEach(

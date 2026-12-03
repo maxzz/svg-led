@@ -15,6 +15,8 @@ export * from "./cc-3-2-align-inside";
 export * from "./cc-3-1-align-center";
 export * from "./cc-3-3-align-outside";
 
+export * from "./cc-4-corner-kinds";
+
 export * from "./align-1-1-left";
 export * from "./align-1-2-center-horizontal";
 export * from "./align-1-3-right";
