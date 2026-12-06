@@ -18,11 +18,17 @@ export default defineConfig({
     build: {
         rolldownOptions: {
             output: {
+                // Splitting Monaco across chunks can evaluate a subclass before its base class.
+                strictExecutionOrder: true,
                 codeSplitting: {
                     groups: [
                         {
                             name: vendorChunkName,
+                            debugName: 'vendor',
                             test: /[\\/]node_modules[\\/]/,
+                            // Measured before minification, per name returned above. This cap keeps
+                            // every minified chunk under Vite's 500 kB warning.
+                            maxSize: 1_200_000,
                         },
                     ],
                 },
@@ -52,6 +58,10 @@ function vendorChunkName(id: string): string | null {
     // Only the color picker imports it; its own chunk keeps it out of the eager vendor chunk.
     if (pkg === 'colorjs.io') {
         return 'colorjs';
+    }
+    // The code panel and export preview load it on demand.
+    if (pkg === 'monaco-editor' || pkg.startsWith('@monaco-editor/')) {
+        return 'monaco';
     }
 
     return 'vendor';
