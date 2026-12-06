@@ -33,8 +33,8 @@ importers:
         specifier: ^0.7.1
         version: 0.7.1
       clipper2-ts:
-        specifier: 2.0.1-19
-        version: 2.0.1-19
+        specifier: 3.0.0
+        version: 3.0.0
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -1939,8 +1939,8 @@ packages:
     resolution: {integrity: sha512-ouuZd4/dm2Sw5Gmqy6bGyNNNe1qt9RpmxveLSO7KcgsTnU7RXfsw+/bukWGo1abgBiMAic068rclZsO4IWmmxQ==}
     engines: {node: '>= 12'}
 
-  clipper2-ts@2.0.1-19:
-    resolution: {integrity: sha512-hBdoBBda/a/iLdpDckbDjEGAq5GRhHTRAv/Ys9f2oTBuixRy9uLZukG8pO5txtbf9wZTpBD3KFHuoLrEkI3r7g==}
+  clipper2-ts@3.0.0:
+    resolution: {integrity: sha512-fpWBZ+rP3Hv7B1IfqoNZ2XI1Nc3yxbpAsd+mp+mlo7MQoj1hN83YInLSgy7JxHmUZNtn+QGehvPP9HZEZ+doKA==}
     engines: {node: '>=14.0.0'}
 
   cliui@8.0.1:
@@ -5040,7 +5040,7 @@ snapshots:
   cli-width@4.1.0:
     optional: true
 
-  clipper2-ts@2.0.1-19: {}
+  clipper2-ts@3.0.0: {}
 
   cliui@8.0.1:
     dependencies:
