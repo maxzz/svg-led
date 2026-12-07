@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-CGguqr29.js";import{n as t,t as n}from"./monaco-BBUaHD24.js";import{t as r}from"./monaco-DkJnHamp.js";import{i,n as a}from"./monaco-CSJMxOjY.js";function o(){return(o=e((()=>{n(),a(),self.MonacoEnvironment={getWorker:()=>new r},i.config({monaco:t})})))()}export{o as t};
