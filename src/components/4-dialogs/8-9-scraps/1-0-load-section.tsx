@@ -6,7 +6,7 @@ import { ScrollArea } from "@/ui/shadcn/scroll-area";
 import { TabSelect } from "@/ui/local-ui/5-tab-select";
 import { zoomToFitAtom } from "@/store/4-editor";
 import { appSettings } from "@/store/1-ui-settings";
-import { PROPERTIES_POPUP_RIGHT_EDGE_PX } from "@/components/1-workspace/2-props-panel/9-atoms-properties-popup";
+import { propertiesLeftInsetPx } from "@/components/1-workspace/8-properties-placement/9-placement-actions";
 import { classNames } from "@/utils";
 import { ScrapsDragGhost, ScrapsDropIndicator, isDraggedFamily, rowDragCancelAtom, rowDragDownAtom, rowDragMoveAtom, rowDragUpAtom } from "./1-reorder";
 import { type Scrap, type ScrapLoadMode, doDeleteScrapAtom, doLoadScrapAtom, isOpenScrapsDialogAtom, scrapsAtom, scrapsOptionsAtom } from "./9-types-scraps";
@@ -83,7 +83,7 @@ export function LoadSection({ selectedName, setSelectedName, selectScrap, noteRe
         setIsOpen(false);
         // Replacing the canvas zooms to fit once the dialog is closed, honoring the Properties panel setting
         if (loadMode === 'replace') {
-            zoomToFit({ leftInset: appSettings.prefs.fitAvoidsProperties ? PROPERTIES_POPUP_RIGHT_EDGE_PX : 0 });
+            zoomToFit({ leftInset: propertiesLeftInsetPx() });
         }
     }
 

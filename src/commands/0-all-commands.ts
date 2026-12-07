@@ -30,7 +30,7 @@ import { isOpenOptionsDialogAtom } from "@/components/4-dialogs/8-3-options/9-ty
 import { isOpenScrapsDialogAtom } from "@/components/4-dialogs/8-9-scraps/9-types-scraps";
 import { openOffsetPathDialogAtom } from "@/components/4-dialogs/8-10-offset-path/9-atoms-offset-path";
 import { openExportDialogAtom } from "@/components/4-dialogs/8-11-export/9-atoms-export";
-import { PROPERTIES_POPUP_RIGHT_EDGE_PX } from "@/components/1-workspace/2-props-panel/9-atoms-properties-popup";
+import { propertiesLeftInsetPx, togglePropertiesPanel } from "@/components/1-workspace/8-properties-placement/9-placement-actions";
 import { renameSelectionAtom } from "@/components/1-workspace/6-layers-panel/3-rename/9-atoms-rename";
 import { type Command } from "./9-command-types";
 
@@ -324,7 +324,7 @@ const VIEW: Command[] = [
         id: 'view.zoomFit', label: 'Zoom to fit all', group: 'view', shortcut: 'Shift+1',
         description: 'Zoom and center the view to fit the whole drawing',
         run: ({ set }) => {
-            set(zoomToFitAtom, { leftInset: appSettings.prefs.fitAvoidsProperties ? PROPERTIES_POPUP_RIGHT_EDGE_PX : 0 });
+            set(zoomToFitAtom, { leftInset: propertiesLeftInsetPx() });
         },
     },
     { id: 'view.zoomSelection', label: 'Zoom to selection', group: 'view', shortcut: 'Shift+2', description: 'Zoom and center the view on the selected elements', run: ({ set }) => set(zoomToSelectionAtom) },
@@ -332,6 +332,7 @@ const VIEW: Command[] = [
     { id: 'view.snap', label: 'Toggle snap to grid', group: 'view', description: 'Snap dragged points and elements to the grid lines', run: () => { appSettings.prefs.snapToGrid = !appSettings.prefs.snapToGrid; } },
     { id: 'view.codePanel', label: 'Toggle SVG source panel', group: 'view', shortcut: 'Ctrl+B', keywords: 'code monaco editor', description: 'Show or hide the SVG source code panel', run: () => { appSettings.codePanel.open = !appSettings.codePanel.open; } },
     { id: 'view.layersPanel', label: 'Toggle Layers panel', group: 'view', shortcut: 'Ctrl+Shift+L', keywords: 'tree hierarchy groups', description: 'Show or hide the Layers hierarchy panel', run: () => { appSettings.layersPanel.open = !appSettings.layersPanel.open; } },
+    { id: 'view.propertiesPanel', label: 'Toggle Properties panel', group: 'view', keywords: 'style inspector pin tab', description: 'Show or hide the Properties tab of the Layers panel, or pin the floating Properties panel', run: () => togglePropertiesPanel() },
     { id: 'view.theme', label: 'Toggle dark theme', group: 'view', description: 'Switch between light and dark editor themes', run: () => { appSettings.theme = appSettings.theme === 'dark' ? 'light' : 'dark'; }, },
 ];
 

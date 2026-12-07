@@ -1,9 +1,9 @@
 import { atom } from "jotai";
 import { type SvgDoc, defsItemsOf, findNode, isDefsItemOf, parseDefsItemId } from "@/svg-core";
-import { appSettings } from "@/store/1-ui-settings";
 import { docState } from "@/store/3-document";
 import { defsSelectionAtom, setDefsSelectionAtom } from "@/store/4-editor";
 import { exitIsolationToAtom, getIsolationScope, isolationCollapsedAtom, isolationManyOpenAtom } from "@/store/6-layers";
+import { showLayersTab } from "../../8-properties-placement/9-placement-actions";
 import { expandedIdsAtom } from "./2-expanded-groups";
 import { defsAncestorIdsOf } from "./3-selection-markers";
 import { rangeAnchorAtom, selectLayersAtom } from "./5-row-click";
@@ -109,7 +109,7 @@ export const selectInLayersAtom = atom(
             set(rangeAnchorAtom, id);
         }
 
-        appSettings.layersPanel.open = true;
+        showLayersTab();
         revealRow(id);
     }
 );

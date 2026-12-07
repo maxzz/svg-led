@@ -39,6 +39,30 @@ function isHintPlacement(value: unknown): value is HintPlacement {
     return Object.values<unknown>(HintPlacement).includes(value);
 }
 
+/** Where the Properties panel is shown */
+export const PropertiesPlacement = {
+    floating: 'floating',        // Floating popup under the main toolbar
+    tab: 'tab',                  // Tab of the Layers panel
+} as const;
+
+export type PropertiesPlacement = typeof PropertiesPlacement[keyof typeof PropertiesPlacement];
+
+function isPropertiesPlacement(value: unknown): value is PropertiesPlacement {
+    return Object.values<unknown>(PropertiesPlacement).includes(value);
+}
+
+/** Tabs of the Layers panel; the Properties tab exists only with `PropertiesPlacement.tab` */
+export const LayersPanelTab = {
+    layers: 'layers',
+    properties: 'properties',
+} as const;
+
+export type LayersPanelTab = typeof LayersPanelTab[keyof typeof LayersPanelTab];
+
+function isLayersPanelTab(value: unknown): value is LayersPanelTab {
+    return Object.values<unknown>(LayersPanelTab).includes(value);
+}
+
 export interface CodePanelSettings {
     open: boolean;               // Code panel is slid out
     width: number;               // Panel width in px
@@ -48,6 +72,7 @@ export interface CodePanelSettings {
 export interface LayersPanelSettings {
     open: boolean;               // Layers panel is slid out from the right edge
     width: number;               // Panel width in px
+    activeTab: LayersPanelTab;   // Tab shown when the Properties panel is placed in the Layers panel
 }
 
 export interface EditorPreferences {
@@ -62,6 +87,7 @@ export interface EditorPreferences {
     precision: number;           // Decimal digits written to the SVG source
     fitAvoidsProperties: boolean; // Zoom to fit centers content in the area left of the Properties panel
     pinProperties: boolean;      // Properties panel stays on screen even when nothing is selected
+    propertiesPlacement: PropertiesPlacement; // Properties panel: floating popup or a tab of the Layers panel
     hintPlacement: HintPlacement; // Tool hint line: hidden (none), under the main toolbar (top), or in the bottom row (bottom)
     selectionMode: SelectionMode; // Marquee selection: inclusive (fully enclosed) or exclusive (touched); Ctrl inverts it while dragging
 }
@@ -127,6 +153,7 @@ const DEFAULT_SETTINGS: AppSettings = {
     layersPanel: {
         open: false,
         width: 280,
+        activeTab: LayersPanelTab.layers,
     },
     propertySections: {
         strokeOpen: true,
@@ -152,6 +179,7 @@ const DEFAULT_SETTINGS: AppSettings = {
         precision: 3,
         fitAvoidsProperties: false,
         pinProperties: false,
+        propertiesPlacement: PropertiesPlacement.floating,
         hintPlacement: HintPlacement.top,
         selectionMode: SelectionMode.exclusive,
     },
@@ -193,13 +221,18 @@ function loadSettings(): AppSettings {
                 ...parsed,
                 welcomeTransition: isWelcomeTransition(parsed.welcomeTransition) ? parsed.welcomeTransition : DEFAULT_SETTINGS.welcomeTransition,
                 codePanel: { ...DEFAULT_SETTINGS.codePanel, ...parsed.codePanel },
-                layersPanel: { ...DEFAULT_SETTINGS.layersPanel, ...parsed.layersPanel },
+                layersPanel: {
+                    ...DEFAULT_SETTINGS.layersPanel,
+                    ...parsed.layersPanel,
+                    activeTab: isLayersPanelTab(parsed.layersPanel?.activeTab) ? parsed.layersPanel.activeTab : DEFAULT_SETTINGS.layersPanel.activeTab,
+                },
                 propertySections: { ...DEFAULT_SETTINGS.propertySections, ...parsed.propertySections },
                 prefs: {
                     ...DEFAULT_SETTINGS.prefs,
                     ...parsed.prefs,
                     selectionMode: isSelectionMode(parsed.prefs?.selectionMode) ? parsed.prefs.selectionMode : DEFAULT_SETTINGS.prefs.selectionMode,
                     hintPlacement: isHintPlacement(parsed.prefs?.hintPlacement) ? parsed.prefs.hintPlacement : DEFAULT_SETTINGS.prefs.hintPlacement,
+                    propertiesPlacement: isPropertiesPlacement(parsed.prefs?.propertiesPlacement) ? parsed.prefs.propertiesPlacement : DEFAULT_SETTINGS.prefs.propertiesPlacement,
                 },
                 monaco: { ...DEFAULT_SETTINGS.monaco, ...parsed.monaco },
                 dashHistory: Array.isArray(parsed.dashHistory)

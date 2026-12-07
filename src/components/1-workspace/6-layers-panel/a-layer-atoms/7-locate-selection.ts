@@ -1,8 +1,8 @@
 import { atom } from "jotai";
 import { findNode } from "@/svg-core";
-import { appSettings } from "@/store/1-ui-settings";
 import { docState } from "@/store/3-document";
 import { selectionAtom } from "@/store/4-editor";
+import { showLayersTab } from "../../8-properties-placement/9-placement-actions";
 import { expandedIdsAtom } from "./2-expanded-groups";
 
 //---------------------------------------------------------------------------
@@ -20,7 +20,7 @@ export const locateSelectionAtom = atom(
             }
         }
         set(expandedIdsAtom, next);
-        appSettings.layersPanel.open = true;
+        showLayersTab();
 
         const first = selection[0];
         first && requestAnimationFrame(
