@@ -331,7 +331,7 @@ const VIEW: Command[] = [
     { id: 'view.grid', label: 'Toggle grid', group: 'view', shortcut: "Ctrl+'", description: 'Show or hide the background grid in document units', run: () => { appSettings.prefs.showGrid = !appSettings.prefs.showGrid; } },
     { id: 'view.snap', label: 'Toggle snap to grid', group: 'view', description: 'Snap dragged points and elements to the grid lines', run: () => { appSettings.prefs.snapToGrid = !appSettings.prefs.snapToGrid; } },
     { id: 'view.codePanel', label: 'Toggle SVG source panel', group: 'view', shortcut: 'Ctrl+B', keywords: 'code monaco editor', description: 'Show or hide the SVG source code panel', run: () => { appSettings.codePanel.open = !appSettings.codePanel.open; } },
-    { id: 'view.layersPanel', label: 'Toggle Layers panel', group: 'view', shortcut: 'Ctrl+Shift+L', keywords: 'tree hierarchy groups', description: 'Show or hide the Layers hierarchy panel', run: () => toggleLayersPanel() },
+    { id: 'view.layersPanel', label: 'Toggle Layers panel', group: 'view', shortcut: 'Ctrl+Shift+L', keywords: 'tree hierarchy groups', description: 'Show or hide the right dock with the Layers and Properties panels', run: () => toggleLayersPanel() },
     { id: 'view.propertiesPanel', label: 'Toggle Properties panel', group: 'view', keywords: 'style inspector pin tab', description: 'Show or hide the docked Properties panel, or pin the floating one', run: () => togglePropertiesPanel() },
     { id: 'view.theme', label: 'Toggle dark theme', group: 'view', description: 'Switch between light and dark editor themes', run: () => { appSettings.theme = appSettings.theme === 'dark' ? 'light' : 'dark'; }, },
 ];

@@ -30,11 +30,6 @@ export function useIsDockVisible(): boolean {
     return layersPanel.open && panelLayout.dock.length > 0;
 }
 
-export function useIsLayersVisible(): boolean {
-    const { layersPanel, panelLayout } = useSnapshot(appSettings);
-    return isDocked(panelLayout as PanelLayout, PanelId.layers) ? layersPanel.open : panelLayout.layersFloatingOpen;
-}
-
 //---------------------------------------------------------------------------
 // Tabs and visibility
 
@@ -52,14 +47,18 @@ export function showLayersPanel() {
     }
 }
 
-/** Docked: opens the dock on the Layers tab or closes the dock. Floating: shows or hides the window. */
+/** The Layers button and Ctrl+Shift+L: shows or hides the right dock (Layers / Properties tabs). Floating windows are not affected. */
 export function toggleLayersPanel() {
-    if (!isDocked(appSettings.panelLayout, PanelId.layers)) {
-        appSettings.panelLayout.layersFloatingOpen = !appSettings.panelLayout.layersFloatingOpen;
+    if (appSettings.layersPanel.open) {
+        appSettings.layersPanel.open = false;
         return;
     }
-    appSettings.layersPanel.open = !appSettings.layersPanel.open;
-    appSettings.layersPanel.open && activateTab(PanelId.layers);
+    const layout = appSettings.panelLayout;
+    if (!layout.dock.length) {
+        // Nothing is docked: the Layers panel moves into the dock so that the dock has something to show
+        setLayout({ ...dockAtLastSpot(layout, PanelId.layers), layersFloatingOpen: false });
+    }
+    appSettings.layersPanel.open = true;
 }
 
 /** Docked: opens the dock on the Properties tab, or closes the dock when that tab is already shown. Floating: pins or unpins the window. */
@@ -79,10 +78,14 @@ export function togglePropertiesPanel() {
     }
 }
 
-/** Close button of a floating window: Properties docks back where it was, Layers is hidden */
+/** Close button of a floating window: docks back where it was when the right dock is shown, otherwise it is hidden (Layers); Properties always docks back */
 export function closeFloatingPanel(id: PanelId) {
     if (id === PanelId.layers) {
-        appSettings.panelLayout.layersFloatingOpen = false;
+        if (appSettings.layersPanel.open) {
+            setLayout({ ...dockAtLastSpot(appSettings.panelLayout, PanelId.layers), layersFloatingOpen: false });
+        } else {
+            appSettings.panelLayout.layersFloatingOpen = false;
+        }
         return;
     }
     setLayout(dockAtLastSpot(appSettings.panelLayout, id));
