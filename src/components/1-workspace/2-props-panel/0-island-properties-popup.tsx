@@ -2,7 +2,7 @@ import { useAtomValue, useSetAtom } from "jotai";
 import { useSnapshot } from "valtio";
 import { cn } from "@/utils/classnames";
 import { ScrollArea } from "@/ui/shadcn/scroll-area";
-import { appSettings } from "@/store/1-ui-settings";
+import { appSettings, PropertiesPlacement } from "@/store/1-ui-settings";
 import { ChevronDown, ChevronUp, Pin } from "lucide-react";
 import { SelectionProperties, selectionTitle, useSelectedNodes } from "./3-selection-properties";
 import { ToolProperties } from "./4-tool-properties";
@@ -17,7 +17,7 @@ export function Island_PropertiesPopup() {
     const pinned = prefs.pinProperties;
     const { nodes } = useSelectedNodes();
 
-    if (!mode && !pinned) {
+    if (prefs.propertiesPlacement === PropertiesPlacement.tab || (!mode && !pinned)) {
         return null;
     }
 

@@ -4,7 +4,9 @@ import { AnimatePresence, motion } from "motion/react";
 import { ScrollArea } from "radix-ui";
 import { Button } from "@/ui/shadcn/button";
 import { X as XIcon } from "lucide-react";
-import { appSettings } from "@/store/1-ui-settings";
+import { appSettings, LayersPanelTab } from "@/store/1-ui-settings";
+import { cn } from "@/utils/classnames";
+import { LayersPanelTabs, PropertiesTab, useActiveLayersPanelTab, useIsPropertiesInTab } from "../8-properties-placement";
 
 import { LayersTree } from "./1-layers-tree";
 import { LayersBottomBar } from "./2-layers-bottom-bar";
@@ -16,6 +18,7 @@ import { isLayersPanelResizingAtom, layersResizeDownAtom, layersResizeMoveAtom, 
 export function LayersPanel() {
     const { layersPanel } = useSnapshot(appSettings);
     const resizing = useAtomValue(isLayersPanelResizingAtom);
+    const showLayers = useActiveLayersPanelTab() === LayersPanelTab.layers;
 
     return (
         <AnimatePresence initial={false}>
@@ -30,9 +33,13 @@ export function LayersPanel() {
                     <div className="h-full flex flex-col" style={{ width: layersPanel.width }}>
                         <PanelHeader />
 
-                        <TreeScroller />
+                        {/* The tree stays mounted under the Properties tab, so it keeps its scroll position */}
+                        <div className={cn("grow min-h-0 flex flex-col", !showLayers && "hidden")}>
+                            <TreeScroller />
+                            <LayersBottomBar />
+                        </div>
 
-                        <LayersBottomBar />
+                        {!showLayers && <PropertiesTab />}
                     </div>
                     <ResizeHandle />
                 </motion.aside>
@@ -46,11 +53,18 @@ const SLIDE = { type: 'spring', stiffness: 420, damping: 40 } as const;
 //---------------------------------------------------------------------------
 
 function PanelHeader() {
+    const withTabs = useIsPropertiesInTab();
+
     return (
         <div className="shrink-0 px-3 h-7 border-b flex items-center gap-2">
-            <span className="text-xs font-bold">
-                Layers
-            </span>
+            {withTabs
+                ? <LayersPanelTabs />
+                : (
+                    <span className="text-xs font-bold">
+                        Layers
+                    </span>
+                )
+            }
             <Button className="ml-auto" variant="ghost" size="icon-xs" onClick={() => { appSettings.layersPanel.open = false; }} title="Close — Ctrl+Shift+L">
                 <XIcon />
             </Button>

@@ -14,7 +14,7 @@ import { type Point } from "@/svg-core";
 import { type ToolPointerEvent, getTool, resolveTarget } from "@/tools";
 import { docTolerance, hitTestOutlines } from "@/tools/0-shared/2-tool-helpers";
 import { toolSpringActiveAtom } from "@/tools/3-core-points-prev-tool-spring";
-import { PROPERTIES_POPUP_RIGHT_EDGE_PX } from "@/components/1-workspace/2-props-panel/9-atoms-properties-popup";
+import { propertiesLeftInsetPx } from "@/components/1-workspace/8-properties-placement/9-placement-actions";
 
 type CanvasPointerEvent = ReactPointerEvent<SVGSVGElement>;
 
@@ -238,7 +238,7 @@ export function canvasRef(el: SVGSVGElement | null) {
             jotaiStore.set(canvasSizeAtom, { width, height });
             if (!fitted && width > 0 && height > 0) {
                 fitted = true;
-                jotaiStore.set(zoomToFitAtom, { leftInset: appSettings.prefs.fitAvoidsProperties ? PROPERTIES_POPUP_RIGHT_EDGE_PX : 0 });
+                jotaiStore.set(zoomToFitAtom, { leftInset: propertiesLeftInsetPx() });
                 jotaiStore.set(canvasReadyAtom, true);
             }
         }
