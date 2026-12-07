@@ -8,21 +8,23 @@ import { Island_Zoom } from "../3-1-islands/2-1-island-zoom";
 import { Island_Undo } from "../3-1-islands/2-2-island-undo";
 import { Island_Help } from "../3-1-islands/2-3-island-help";
 import { Island_Hint } from "../3-3-hint-panel/0-island-hint";
-import { LayersPanel } from "../6-layers-panel";
 import { Island_IsolationBreadcrumbs } from "../7-isolation-breadcrumbs";
+import { DockEdgeZone, DockPanel, FloatingLayersWindow, PanelDragOverlay } from "../8-panel-dock";
 
-/** The whole editor: code panel on the left, the canvas with floating UI on top of it, the Layers panel on the right */
+/** The whole editor: code panel on the left, the canvas with floating UI on top of it, the dock with Layers and Properties on the right */
 export function Workspace() {
     return (
         <div className="relative h-dvh text-xs text-foreground bg-background overflow-hidden flex">
             <SvgCodePanel />
 
-            <div className="relative grow min-w-0">
+            <div className="relative grow min-w-0" data-float-host>
                 <CanvasRoot />
                 <FloatingUi />
+                <FloatingWindows />
             </div>
 
-            <LayersPanel />
+            <DockPanel />
+            <PanelDragOverlay />
         </div>
     );
 }
@@ -36,7 +38,7 @@ function FloatingUi() {
                 <Island_Hint placement={HintPlacement.top} />
             </div>
 
-            <Island_PropertiesPopup />
+            <Island_PropertiesPopup placement="flow" />
         </div>
 
         {/* Bottom row: the hint takes the free space between the two islands, so they can't overlap */}
@@ -55,5 +57,14 @@ function FloatingUi() {
                 <Island_Help />
             </div>
         </div>
+    </>);
+}
+
+/** Panels dragged out of the dock, positioned in canvas pixels */
+function FloatingWindows() {
+    return (<>
+        <FloatingLayersWindow />
+        <Island_PropertiesPopup placement="absolute" />
+        <DockEdgeZone />
     </>);
 }

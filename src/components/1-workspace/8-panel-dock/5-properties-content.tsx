@@ -4,8 +4,8 @@ import { SelectionProperties, selectionTitle, useSelectedNodes } from "../2-prop
 import { ToolProperties } from "../2-props-panel/4-tool-properties";
 import { propertiesModeAtom } from "../2-props-panel/9-atoms-properties-popup";
 
-/** Content of the Properties tab in the Layers panel: the same sections as the floating popup */
-export function PropertiesTab() {
+/** Properties panel docked in the dock: the same sections as the floating window */
+export function PropertiesContent() {
     const mode = useAtomValue(propertiesModeAtom);
     const { nodes } = useSelectedNodes();
 

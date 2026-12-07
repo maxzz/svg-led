@@ -6,7 +6,7 @@ import { ScrollArea } from "@/ui/shadcn/scroll-area";
 import { TabSelect } from "@/ui/local-ui/5-tab-select";
 import { zoomToFitAtom } from "@/store/4-editor";
 import { appSettings } from "@/store/1-ui-settings";
-import { propertiesLeftInsetPx } from "@/components/1-workspace/8-properties-placement/9-placement-actions";
+import { propertiesLeftInsetPx } from "@/components/1-workspace/8-panel-dock/a-dock-atoms/1-layout-actions";
 import { classNames } from "@/utils";
 import { ScrapsDragGhost, ScrapsDropIndicator, isDraggedFamily, rowDragCancelAtom, rowDragDownAtom, rowDragMoveAtom, rowDragUpAtom } from "./1-reorder";
 import { type Scrap, type ScrapLoadMode, doDeleteScrapAtom, doLoadScrapAtom, isOpenScrapsDialogAtom, scrapsAtom, scrapsOptionsAtom } from "./9-types-scraps";
