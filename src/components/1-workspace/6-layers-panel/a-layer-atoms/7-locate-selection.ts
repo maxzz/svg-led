@@ -2,7 +2,7 @@ import { atom } from "jotai";
 import { findNode } from "@/svg-core";
 import { docState } from "@/store/3-document";
 import { selectionAtom } from "@/store/4-editor";
-import { showLayersTab } from "../../8-properties-placement/9-placement-actions";
+import { showLayersPanel } from "../../8-panel-dock/a-dock-atoms/1-layout-actions";
 import { expandedIdsAtom } from "./2-expanded-groups";
 
 //---------------------------------------------------------------------------
@@ -20,7 +20,7 @@ export const locateSelectionAtom = atom(
             }
         }
         set(expandedIdsAtom, next);
-        showLayersTab();
+        showLayersPanel();
 
         const first = selection[0];
         first && requestAnimationFrame(

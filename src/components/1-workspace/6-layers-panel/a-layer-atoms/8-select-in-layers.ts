@@ -3,7 +3,7 @@ import { type SvgDoc, defsItemsOf, findNode, isDefsItemOf, parseDefsItemId } fro
 import { docState } from "@/store/3-document";
 import { defsSelectionAtom, setDefsSelectionAtom } from "@/store/4-editor";
 import { exitIsolationToAtom, getIsolationScope, isolationCollapsedAtom, isolationManyOpenAtom } from "@/store/6-layers";
-import { showLayersTab } from "../../8-properties-placement/9-placement-actions";
+import { showLayersPanel } from "../../8-panel-dock/a-dock-atoms/1-layout-actions";
 import { expandedIdsAtom } from "./2-expanded-groups";
 import { defsAncestorIdsOf } from "./3-selection-markers";
 import { rangeAnchorAtom, selectLayersAtom } from "./5-row-click";
@@ -109,7 +109,7 @@ export const selectInLayersAtom = atom(
             set(rangeAnchorAtom, id);
         }
 
-        showLayersTab();
+        showLayersPanel();
         revealRow(id);
     }
 );

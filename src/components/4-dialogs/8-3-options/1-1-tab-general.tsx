@@ -7,7 +7,7 @@ import { cn } from "@/utils/classnames";
 import { Label } from "@/ui/shadcn/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/ui/shadcn/select";
 import { Switch } from "@/ui/shadcn/switch";
-import { PropertiesPlacementSelect, useIsPropertiesInTab } from "@/components/1-workspace/8-properties-placement";
+import { PanelLayoutSelect, useIsPropertiesFloating } from "@/components/1-workspace/8-panel-dock";
 import { OptionLabel } from "./8-option-label";
 
 export function Tab_General() {
@@ -22,7 +22,7 @@ export function Tab_General() {
             <WelcomeTransitionSelect />
 
             <SubHeader>Canvas</SubHeader>
-            <PropertiesPlacementSelect />
+            <PanelLayoutSelect />
             <FitAvoidsPropertiesSwitch />
             <PinPropertiesSwitch />
             <HintPlacementSelect />
@@ -109,7 +109,7 @@ const BACKGROUNDS = ['', '#ffffff', '#f8f9fa', '#f5faff', '#fffce8', '#fdf8f6', 
 
 function FitAvoidsPropertiesSwitch() {
     const { prefs } = useSnapshot(appSettings);
-    const inTab = useIsPropertiesInTab();
+    const floating = useIsPropertiesFloating();
     const id = useId();
 
     return (
@@ -121,7 +121,7 @@ function FitAvoidsPropertiesSwitch() {
                 Zoom to fit respects Properties panel
             </OptionLabel>
 
-            <Switch id={id} disabled={inTab} checked={prefs.fitAvoidsProperties} onCheckedChange={(v) => { appSettings.prefs.fitAvoidsProperties = v; }} />
+            <Switch id={id} disabled={!floating} checked={prefs.fitAvoidsProperties} onCheckedChange={(v) => { appSettings.prefs.fitAvoidsProperties = v; }} />
         </div>
     );
 }
@@ -130,7 +130,7 @@ function FitAvoidsPropertiesSwitch() {
 
 function PinPropertiesSwitch() {
     const { prefs } = useSnapshot(appSettings);
-    const inTab = useIsPropertiesInTab();
+    const floating = useIsPropertiesFloating();
     const id = useId();
 
     return (
@@ -142,7 +142,7 @@ function PinPropertiesSwitch() {
                 Pin Properties panel
             </OptionLabel>
 
-            <Switch id={id} disabled={inTab} checked={prefs.pinProperties} onCheckedChange={(v) => { appSettings.prefs.pinProperties = v; }} />
+            <Switch id={id} disabled={!floating} checked={prefs.pinProperties} onCheckedChange={(v) => { appSettings.prefs.pinProperties = v; }} />
         </div>
     );
 }

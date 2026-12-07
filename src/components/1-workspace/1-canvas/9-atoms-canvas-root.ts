@@ -14,7 +14,7 @@ import { type Point } from "@/svg-core";
 import { type ToolPointerEvent, getTool, resolveTarget } from "@/tools";
 import { docTolerance, hitTestOutlines } from "@/tools/0-shared/2-tool-helpers";
 import { toolSpringActiveAtom } from "@/tools/3-core-points-prev-tool-spring";
-import { propertiesLeftInsetPx } from "@/components/1-workspace/8-properties-placement/9-placement-actions";
+import { propertiesLeftInsetPx } from "@/components/1-workspace/8-panel-dock/a-dock-atoms/1-layout-actions";
 
 type CanvasPointerEvent = ReactPointerEvent<SVGSVGElement>;
 
