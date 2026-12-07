@@ -18,8 +18,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource-variable/yanone-kaffeesatz':
-        specifier: ^5.3.0
-        version: 5.3.0
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/assistant':
         specifier: 5.3.0
         version: 5.3.0
@@ -467,8 +467,8 @@ packages:
   '@fontsource-variable/roboto-condensed@5.3.1':
     resolution: {integrity: sha512-nekdxeuiXY8yn0BJeqZ59PE/AdLe5fw5RgtcmhD7vUmACiemunqabPQIbu2b6uZAMG01U6cgKzBs5X8qa0X1mA==}
 
-  '@fontsource-variable/yanone-kaffeesatz@5.3.0':
-    resolution: {integrity: sha512-G9b+BdwnXRF9GXmMIv/0flUTse2Ftd6N82AbQAZ74oCGEUCsrVsmEEnCq9nXuQFkeQMCma2yod13yvA4v4IHEQ==}
+  '@fontsource-variable/yanone-kaffeesatz@5.3.1':
+    resolution: {integrity: sha512-/ERMszHFHNav15hfGYZnnPO5fxjDpyG91E5NfusI6tYT4o0N+2tN7wbEauG11qM6mpepsLPTP/W8yVs1aPRF/g==}
 
   '@fontsource/assistant@5.3.0':
     resolution: {integrity: sha512-FJ0gSxkCdNeZgd2yIGmIkjU5SZOpDYs0j5IEWMQPBT5bRuvDqLA4T03KwmvMgWvov966coRVp0dcdd+oAo/MrA==}
@@ -3661,7 +3661,7 @@ snapshots:
 
   '@fontsource-variable/roboto-condensed@5.3.1': {}
 
-  '@fontsource-variable/yanone-kaffeesatz@5.3.0': {}
+  '@fontsource-variable/yanone-kaffeesatz@5.3.1': {}
 
   '@fontsource/assistant@5.3.0': {}
 
