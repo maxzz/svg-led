@@ -6,12 +6,12 @@ import { runCommandAtom } from "@/commands";
 import { Island, islandButtonClasses } from "@/ui/local-ui/9-island";
 import { IconViewBoxSettings, viewBoxActiveClasses } from "@/ui/icons/normal/svg-led";
 import { ViewBoxSettingsPopover } from "@/components/4-dialogs/8-5-viewbox-settings/0-viewbox-settings-dialog";
-import { useIsLayersVisible } from "@/components/1-workspace/8-panel-dock/a-dock-atoms";
+import { useIsDockVisible } from "@/components/1-workspace/8-panel-dock/a-dock-atoms";
 import { ViewBoxDimsLabel } from "./2-4-viewbox-dims-label";
 
 export function Island_Help() {
     const { codePanel, prefs } = useSnapshot(appSettings);
-    const layersVisible = useIsLayersVisible();
+    const dockVisible = useIsDockVisible();
     const run = useSetAtom(runCommandAtom);
     
     return (
@@ -28,7 +28,7 @@ export function Island_Help() {
                 <Code className="size-4" />
             </button>
 
-            <button className={islandButtonClasses} data-active={layersVisible} title="Layers — Ctrl+Shift+L" onClick={() => run('view.layersPanel')} type="button">
+            <button className={islandButtonClasses} data-active={dockVisible} title="Layers — Ctrl+Shift+L" onClick={() => run('view.layersPanel')} type="button">
                 <Layers className="size-4" />
             </button>
 
