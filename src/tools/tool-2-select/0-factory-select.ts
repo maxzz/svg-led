@@ -20,7 +20,7 @@ import { clearSnapGuides, collectSnapTargets, setSnapGuides, snapActive, snapBox
 import { cancelCornerGesture, cornerCursorAtom, cornerHint, cornerPointerDown, cornerPointerMove, cornerPointerUp, setCornerHoverAtom } from "../4-core-corners";
 import { LASSO_STEP_PX, type Polyline, lassoHits, simplifyLasso } from "./2-lasso";
 
-/** True while a move gesture drags the selection. The hover state is cleared on pointer down, so the cursor needs this to keep the move icon during the drag. */
+/** True while a move gesture drags the selection. The hover can point at another element during the drag, so the cursor needs this to keep the move icon. */
 const movingSelectionAtom = atom(false);
 
 /**

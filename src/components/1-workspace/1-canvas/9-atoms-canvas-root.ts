@@ -83,9 +83,10 @@ export const canvasPointerDownAtom = atom(
 
         toolGesture = true;
         set(toolGestureActiveAtom, true);
-        set(hoverNodeIdAtom, null);
         const ev = toToolEvent(get, e);
         ev.clickCount = nextClickCount(ev.screen);
+        // The element under the pointer stays highlighted while the button is held; only the pointer position decides it
+        updateHover(get, set, ev.target);
         // Double-click outside the isolated objects leaves every isolation level, whichever tool is active.
         // A thin stroke of an isolated object still counts as that object, so it does not leave.
         if (ev.clickCount >= 2 && ev.target.type === 'none' && getIsolationScope(get).length) {
@@ -153,7 +154,7 @@ export const canvasPointerUpAtom = atom(
             toolGesture = false;
             set(toolGestureActiveAtom, false);
             getTool(get(activeToolIdAtom)).onPointerUp?.({ get, set }, toToolEvent(get, e));
-            // Pointer down cleared the hover; restore it for whatever is under the released pointer
+            // The hover follows what is under the released pointer, which may differ from the one at press time
             updateHover(get, set, pickableTarget(get, document.elementFromPoint(e.clientX, e.clientY)));
         }
     }
