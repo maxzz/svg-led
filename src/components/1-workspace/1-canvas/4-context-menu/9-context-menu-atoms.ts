@@ -10,6 +10,9 @@ export type CanvasMenuKind = 'canvas' | 'elements' | 'points';
 
 export const canvasMenuKindAtom = atom<CanvasMenuKind>('canvas');
 
+/** True while the canvas context menu is open. Its overlay takes the pointer away from the canvas, which must not clear the hover. */
+export const canvasMenuOpenAtom = atom(false);
+
 /**
  * Right-click on the canvas. The selection stays as it is: the menu is for whatever is already selected,
  * even when the pointer is over a different element. Runs before Radix opens the menu, so the menu renders

@@ -15,6 +15,7 @@ import { type ToolPointerEvent, getTool, resolveTarget } from "@/tools";
 import { docTolerance, hitTestOutlines } from "@/tools/0-shared/2-tool-helpers";
 import { toolSpringActiveAtom } from "@/tools/3-core-points-prev-tool-spring";
 import { propertiesLeftInsetPx } from "@/components/1-workspace/8-panel-dock/a-dock-atoms/1-layout-actions";
+import { canvasMenuOpenAtom } from "./4-context-menu/9-context-menu-atoms";
 
 type CanvasPointerEvent = ReactPointerEvent<SVGSVGElement>;
 
@@ -163,7 +164,10 @@ export const canvasPointerUpAtom = atom(
 export const canvasPointerLeaveAtom = atom(
     null,
     (get, set) => {
-        set(hoverNodeIdAtom, null);
+        // The open context menu covers the canvas; the pointer is not really gone, so the hover stays
+        if (!get(canvasMenuOpenAtom)) {
+            set(hoverNodeIdAtom, null);
+        }
         set(pointerDocAtom, null);
         getTool(get(activeToolIdAtom)).onPointerLeave?.({ get, set });
     }
