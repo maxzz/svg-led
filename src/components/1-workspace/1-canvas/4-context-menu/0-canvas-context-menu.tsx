@@ -157,6 +157,7 @@ function Entries_ToolPoints() {
 
     const doc = snapshot(docState).doc as SvgDoc;
     const hasPath = selection.some((id) => findNode(doc, id)?.node.kind === 'path');
+    const hasCompound = selection.some((id) => { const n = findNode(doc, id)?.node; return !!n && isCompoundPath(n); });
     const hasCorners = useAtomValue(pickedCornersAtom).length > 0;
 
     return renderEntries([
@@ -186,6 +187,10 @@ function Entries_ToolPoints() {
         hasPath && <CommandItem id="object.expand" icon={<Expand className={iconClasses} />} />,
         hasPath && <CommandItem id="object.offsetPath" icon={<Radius className={iconClasses} />} />,
         hasPath && SEP,
+
+        selection.length > 1 && <CommandItem id="object.makeCompound" icon={<Combine className={iconClasses} />} />,
+        hasCompound && <CommandItem id="object.releaseCompound" icon={<Split className={iconClasses} />} />,
+        SEP,
 
         <ActionItem
             icon={<IconPointer_1_1_Selection className={iconClasses} />}
