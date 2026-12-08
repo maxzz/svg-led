@@ -24,11 +24,13 @@ export const layersMenuItemsAtom = atom(
     (get): LayersMenuItem[] => {
         const target = get(layersMenuTargetAtom);
         return target
-            ? commandsFor(target).map((command) => ({
-                command,
-                description: typeof command.description === 'function' ? command.description(target) : command.description,
-                enabled: !command.enabled || command.enabled(get, target),
-            }))
+            ? commandsFor(target).map(
+                (command) => ({
+                    command,
+                    description: typeof command.description === 'function' ? command.description(target) : command.description,
+                    enabled: !command.enabled || command.enabled(get, target),
+                })
+            )
             : [];
     }
 );

@@ -35,26 +35,11 @@ export function renderEntries(entries: MenuEntry[]): ReactNode[] {
     return rv;
 }
 
-//---------------------------------------------------------------------------
-
 function isSeparator(entry: MenuEntry): entry is typeof SEP {
     return entry === SEP;
 }
 
-function useMenuItemHint(description: string | undefined) {
-    const setMenuHint = useSetAtom(setMenuHintAtom);
-    const clearMenuHintIf = useSetAtom(clearMenuHintIfAtom);
-
-    if (!description) {
-        return undefined;
-    }
-    return {
-        onPointerEnter: () => setMenuHint(description),
-        onPointerLeave: () => clearMenuHintIf(description),
-        onFocus: () => setMenuHint(description),
-        onBlur: () => clearMenuHintIf(description),
-    };
-}
+//---------------------------------------------------------------------------
 
 /** Plain item with an action, icon and optional shortcut text */
 export function ActionItem({ icon, label, shortcut, description, variant, disabled, onSelect }: {
@@ -132,4 +117,22 @@ export function SubMenu({ icon, label, description, items }: { icon: ReactNode; 
             </ContextMenuSubContent>
         </ContextMenuSub>
     );
+}
+
+//---------------------------------------------------------------------------
+
+/** Update the app hint on the canvas hint island when the menu item is hovered */
+function useMenuItemHint(description: string | undefined) {
+    const setMenuHint = useSetAtom(setMenuHintAtom);
+    const clearMenuHintIf = useSetAtom(clearMenuHintIfAtom);
+
+    if (!description) {
+        return undefined;
+    }
+    return {
+        onPointerEnter: () => setMenuHint(description),
+        onPointerLeave: () => clearMenuHintIf(description),
+        onFocus: () => setMenuHint(description),
+        onBlur: () => clearMenuHintIf(description),
+    };
 }

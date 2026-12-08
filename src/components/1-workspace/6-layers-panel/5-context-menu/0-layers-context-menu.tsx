@@ -23,14 +23,14 @@ export function LayersContextMenu({ children }: { children: ReactNode; }) {
             </ContextMenuTrigger>
 
             <ContextMenuContent className="w-48">
-                <LayersMenuItems />
+                <Body />
             </ContextMenuContent>
         </ContextMenu>
     );
 }
 
 /** Rendered only while the menu is open, so the items are not recomputed on every document change */
-function LayersMenuItems() {
+function Body() {
     const items = useAtomValue(layersMenuItemsAtom);
     const run = useSetAtom(runLayersMenuCommandAtom);
 
