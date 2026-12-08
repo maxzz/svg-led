@@ -79,7 +79,7 @@ function Entries_Canvas() {
 }
 
 //---------------------------------------------------------------------------
-// Right-click on an element, or inside the bbox of the selection
+// Right-click on an element, or inside the bbox of the 'selection' tool
 
 function Entries_ToolSelection() {
     const selection = useAtomValue(selectionAtom);
@@ -97,17 +97,6 @@ function Entries_ToolSelection() {
     const hasCorners = useAtomValue(pickedCornersAtom).length > 0;
 
     return renderEntries([
-        <CommandItem id="edit.cut" icon={<Scissors className={iconClasses} />} />,
-        <CommandItem id="edit.copy" icon={<Copy className={iconClasses} />} />,
-        <CommandItem id="file.pasteSvg" label="Paste" icon={<ClipboardPaste className={iconClasses} />} />,
-        <CommandItem id="edit.copyPng" icon={<ImageDown className={iconClasses} />} />,
-        <CommandItem id="edit.copySvg" description="Copy the selected elements as SVG to the clipboard" icon={<FileCode className={iconClasses} />} />,
-        SEP,
-
-        <CommandItem id="edit.copyStyle" icon={<Pipette className={iconClasses} />} />,
-        copiedStyle && <CommandItem id="edit.pasteStyle" icon={<PaintBucket className={iconClasses} />} />,
-        SEP,
-
         selection.length > 1 && <CommandItem id="object.group" icon={<Group className={iconClasses} />} />,
         hasGroup && <CommandItem id="object.ungroup" icon={<Ungroup className={iconClasses} />} />,
         selection.length > 1 && <CommandItem id="object.makeCompound" icon={<Combine className={iconClasses} />} />,
@@ -139,13 +128,25 @@ function Entries_ToolSelection() {
         <CommandItem id="view.zoomSelection" />,
         SEP,
 
+        <CommandItem id="edit.copyStyle" icon={<Pipette className={iconClasses} />} />,
+        copiedStyle && <CommandItem id="edit.pasteStyle" icon={<PaintBucket className={iconClasses} />} />,
+        SEP,
+
+        <CommandItem id="edit.cut" icon={<Scissors className={iconClasses} />} />,
+        <CommandItem id="edit.copy" icon={<Copy className={iconClasses} />} />,
+        <CommandItem id="file.pasteSvg" label="Paste" icon={<ClipboardPaste className={iconClasses} />} />,
+        SEP,
+        <CommandItem id="edit.copyPng" icon={<ImageDown className={iconClasses} />} />,
+        <CommandItem id="edit.copySvg" description="Copy the selected elements as SVG to the clipboard" icon={<FileCode className={iconClasses} />} />,
+        SEP,
+
         <CommandItem id="edit.duplicate" icon={<CopyPlus className={iconClasses} />} />,
         <CommandItem id="edit.delete" variant="destructive" icon={<Trash className={iconClasses} />} />,
     ]);
 }
 
 //---------------------------------------------------------------------------
-// Points mode: the anchors of the selected paths
+// 'Points' tool: the anchors of the selected paths
 
 function Entries_ToolPoints() {
     const selection = useAtomValue(selectionAtom);
@@ -195,6 +196,8 @@ function Entries_ToolPoints() {
         />,
     ]);
 }
+
+//---------------------------------------------------------------------------
 
 /** Corner rounding of the picked corners of the selected paths; empty when they have no corners */
 function cornerEntries(hasCorners: boolean): MenuEntry[] {
