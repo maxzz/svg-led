@@ -31,3 +31,31 @@ TODO: font for color text is too big and the same in popup
 TBD: do something with illustrator defs for classes
 TBD: monaco Ctrl+F conflicts with app Ctrl+F if focus is not on editor (maybe its OK)
 
+## 12.07.26
+
+TODO: [stroke-width:2px]
+TODO: respect viewbox precision
+
+drop data-locked attributes and <deactivated-style> for export, and 'format svg' checkbox; in code there is a strange menu but should have format option only
+zoom in preview is weird
+
+DONE: show viewbox frame in export dialog
+TODO: export tailwind classes fill-[#fff] as fill-white and so on
+TODO: update cursors for rotate and scale
+TODO: corner circles for rectangle radiuses (any angles in select mode) and on path like vectorcraft does
+
+TODO: Apply CSS class rules and unlink from class
+TODO: apply classname; delete classname; apply style
+
+TODO: Path boolean ops (panel or commands?)
+TODO: cut line; add point; delete point; cursor for change style
+TODO: add alter version of islands as single toolbar on top and classic hamburger on the left
+TODO: arc tool
+TODO: grid tool
+TODO: curve tool
+TODO: pencil tool
+TODO: simpify tool
+TODO: preserve XML comments to the next svg object
+TODO: DONE: expand command
+TODO: DONE: apply matrix if object with matrix transform selected
+TODO: DONE: alt to select the whole path counting on compaund path
