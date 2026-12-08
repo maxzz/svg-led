@@ -37,9 +37,10 @@ export function Entries_ToolSelection() {
         hasShape && <CommandItem id="object.convertToPath" icon={<Spline className={iconClasses} />} />,
         hasPath && <CommandItem id="object.expand" icon={<Expand className={iconClasses} />} />,
         hasPath && <CommandItem id="object.offsetPath" icon={<Radius className={iconClasses} />} />,
-        ...cornerEntries(hasCorners),
         canEditPoints && <CommandItem id="object.editPoints" icon={<Waypoints className={iconClasses} />} />,
         canIsolate && <CommandItem id="object.isolate" icon={<Scan className={iconClasses} />} />,
+        SEP,
+        ...cornerEntries(hasCorners),
         SEP,
 
         <SubMenu
