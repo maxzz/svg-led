@@ -7,7 +7,7 @@ import { appSettings } from "@/store/1-ui-settings";
 import { IconPointer_1_1_Selection } from "@/ui/icons/normal/svg-led";
 
 import { ActionItem, CommandCheckItem, CommandItem, type MenuEntry, SEP, SubMenu, renderEntries } from "./8-context-menu-ui";
-import { canvasMenuKindAtom } from "./9-context-menu-atoms";
+import { canvasMenuKindAtom, canvasMenuOpenAtom } from "./9-context-menu-atoms";
 
 import { type SvgDoc, type SvgNode, findNode, isCompoundPath, isShapeNode } from "@/svg-core";
 import { docState, isPointEditable } from "@/store/3-document";
@@ -22,9 +22,10 @@ import { pickedCornersAtom } from "@/tools/4-core-corners";
  */
 export function CanvasContextMenu({ children }: { children: ReactNode; }) {
     const setMenuHint = useSetAtom(setMenuHintAtom);
+    const setMenuOpen = useSetAtom(canvasMenuOpenAtom);
 
     return (
-        <ContextMenu onOpenChange={(open) => !open && setMenuHint(null)}>
+        <ContextMenu onOpenChange={(open) => { setMenuOpen(open); !open && setMenuHint(null); }}>
             <ContextMenuTrigger className="absolute inset-0">
                 {children}
             </ContextMenuTrigger>
